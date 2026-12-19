@@ -1,0 +1,24 @@
+# Environment variables
+.env
+.env.local
+
+# Virtual environment
+.venv/
+venv/
+
+# VS Code settings
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated data and backups
+generated_data/
+*.csv
+*.dump
+*.backup
+*.log
+
+# Allow data dictionary
+!docs/data_dictionary.csv
