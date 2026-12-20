@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 __pycache__/
 *.pyc
 seed/seed_attempts.json
@@ -6,3 +7,29 @@ docs/perf/seed_validation_report.txt
 queries/plans/
 tests/results/
 .env
+=======
+# Environment variables
+.env
+.env.local
+
+# Virtual environment
+.venv/
+venv/
+
+# VS Code settings
+.vscode/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated data and backups
+generated_data/
+*.csv
+*.dump
+*.backup
+*.log
+
+# Allow data dictionary
+!docs/data_dictionary.csv
+>>>>>>> c08bd340b515d8f5dce8d8280a50d4b6ede000f7

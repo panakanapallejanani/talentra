@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Talentra database (PostgreSQL 17): 116 tables, 11 modules, 4 members, 2 days
 Repository for the Northbridge hackathon docket. Everything is scripted: `ddl/` builds the schema, `tests/` proves the rules, `seed/` loads 1M / 100K / 5M, `queries/` holds the 12 fixed queries, `ops/` measures and restores, `docs/` holds the deliverables.
 
@@ -35,3 +36,7 @@ Needs: PostgreSQL 17 with contrib (btree_gist, pg_trgm, pgcrypto), Python 3 with
 ## Read this first: what is proven and what you must still produce
 Proven in the build sandbox (PostgreSQL 16.x, smoke scale 0.002): clean rebuild of 116 tables, 50/50 rule tests, 24/24 access tests, 0 reserved-word hits, 0 FK orphans across 492 FKs after seeding, all seeded overlap / device-limit / blocked-outreach attempts rejected, 50-client device-limit test (2 active sessions at limit 2), backup/restore with matching counts, all 12 queries run.
 **Not claimed:** any timing, p95, extrapolation or restore time at 1M/100K/5M, nor a run on PostgreSQL 17. The docket rejects numbers you did not measure: run `ops/run_all.sh seed 1.0` and `perf` yourselves. Items missing from the PDFs we received (docket sections 8 and 10: KPIs, RTO) are marked as assumptions in `docs/decisions.md`.
+=======
+# talentra-database
+A scalable relational database system for recruitment, gig marketplace, workforce management, financial transactions and analytics using PostgreSQL.
+>>>>>>> c08bd340b515d8f5dce8d8280a50d4b6ede000f7
