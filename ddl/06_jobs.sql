@@ -987,3 +987,297 @@ CREATE TABLE saved_job (
 -- Status: Initial DDL implementation complete
 -- Integration and validation pending
 -- ============================================================
+-- ============================================================
+-- PART 5: INTEGRITY FUNCTIONS AND TRIGGERS
+-- ============================================================
+
+
+-- ============================================================
+-- FUNCTION 01: APPEND-ONLY PROTECTION
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_jobs_prevent_history_changes()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    RAISE EXCEPTION
+        'Operation % is not allowed on append-only table %',
+        TG_OP,
+        TG_TABLE_NAME;
+
+    RETURN NULL;
+
+END;
+$$;
+
+
+-- Protect job requirement history
+
+CREATE TRIGGER trg_job_requirement_history_protect
+BEFORE UPDATE OR DELETE OR TRUNCATE
+ON job_requirement_status_history
+FOR EACH STATEMENT
+EXECUTE FUNCTION fn_jobs_prevent_history_changes();
+
+
+-- Protect application history
+
+CREATE TRIGGER trg_application_history_protect
+BEFORE UPDATE OR DELETE OR TRUNCATE
+ON application_status_history
+FOR EACH STATEMENT
+EXECUTE FUNCTION fn_jobs_prevent_history_changes();
+
+
+-- Protect candidate search history
+
+CREATE TRIGGER trg_candidate_search_history_protect
+BEFORE UPDATE OR DELETE OR TRUNCATE
+ON candidate_job_search_history
+FOR EACH STATEMENT
+EXECUTE FUNCTION fn_jobs_prevent_history_changes();
+
+-- ============================================================
+-- FUNCTION 02: AUTOMATIC JOB STATUS HISTORY
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_record_job_status()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    IF TG_OP = 'INSERT' THEN
+
+        INSERT INTO job_requirement_status_history (
+            job_requirement_id,
+            from_status_enum_value_id,
+            to_status_enum_value_id,
+            changed_at,
+            created_by
+        )
+        VALUES (
+            NEW.id,
+            NULL,
+            NEW.status_enum_value_id,
+            NOW(),
+            NEW.created_by
+        );
+
+    ELSIF OLD.status_enum_value_id
+          IS DISTINCT FROM NEW.status_enum_value_id THEN
+
+        INSERT INTO job_requirement_status_history (
+            job_requirement_id,
+            from_status_enum_value_id,
+            to_status_enum_value_id,
+            changed_at,
+            created_by
+        )
+        VALUES (
+            NEW.id,
+            OLD.status_enum_value_id,
+            NEW.status_enum_value_id,
+            NOW(),
+            NEW.updated_by
+        );
+
+    END IF;
+
+    RETURN NEW;
+
+END;
+$$;
+
+
+CREATE TRIGGER trg_record_job_status
+AFTER INSERT OR UPDATE OF status_enum_value_id
+ON job_requirement
+FOR EACH ROW
+EXECUTE FUNCTION fn_record_job_status();
+
+-- ============================================================
+-- FUNCTION 03: AUTOMATIC APPLICATION STATUS HISTORY
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_record_application_status()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    IF TG_OP = 'INSERT' THEN
+
+        INSERT INTO application_status_history (
+            application_id,
+            job_requirement_id,
+            from_status_enum_value_id,
+            to_status_enum_value_id,
+            changed_at,
+            created_by
+        )
+        VALUES (
+            NEW.id,
+            NEW.job_requirement_id,
+            NULL,
+            NEW.current_status_enum_value_id,
+            NOW(),
+            NEW.created_by
+        );
+
+    ELSIF OLD.current_status_enum_value_id
+          IS DISTINCT FROM NEW.current_status_enum_value_id THEN
+
+        INSERT INTO application_status_history (
+            application_id,
+            job_requirement_id,
+            from_status_enum_value_id,
+            to_status_enum_value_id,
+            changed_at,
+            created_by
+        )
+        VALUES (
+            NEW.id,
+            NEW.job_requirement_id,
+            OLD.current_status_enum_value_id,
+            NEW.current_status_enum_value_id,
+            NOW(),
+            NEW.updated_by
+        );
+
+    END IF;
+
+    RETURN NEW;
+
+END;
+$$;
+
+
+CREATE TRIGGER trg_record_application_status
+AFTER INSERT OR UPDATE OF current_status_enum_value_id
+ON application
+FOR EACH ROW
+EXECUTE FUNCTION fn_record_application_status();
+
+-- ============================================================
+-- FUNCTION 04: VALIDATE APPLICATION QUESTION
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_validate_application_question()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    IF NOT EXISTS (
+
+        SELECT 1
+        FROM questionnaire_question qq
+
+        JOIN questionnaire q
+            ON q.id = qq.questionnaire_id
+
+        WHERE qq.id = NEW.questionnaire_question_id
+
+          AND q.job_requirement_id =
+              NEW.job_requirement_id
+
+          AND qq.deleted_at IS NULL
+
+          AND q.deleted_at IS NULL
+
+    ) THEN
+
+        RAISE EXCEPTION
+            'Question does not belong to the application job';
+
+    END IF;
+
+    IF NEW.questionnaire_option_id IS NOT NULL
+       AND NOT EXISTS (
+
+        SELECT 1
+        FROM questionnaire_option qo
+
+        WHERE qo.id = NEW.questionnaire_option_id
+
+          AND qo.questionnaire_question_id =
+              NEW.questionnaire_question_id
+
+          AND qo.deleted_at IS NULL
+
+    ) THEN
+
+        RAISE EXCEPTION
+            'Invalid or deleted questionnaire option';
+
+    END IF;
+
+    RETURN NEW;
+
+END;
+$$;
+
+
+CREATE TRIGGER trg_validate_application_question
+BEFORE INSERT OR UPDATE OF
+    questionnaire_question_id,
+    questionnaire_option_id,
+    job_requirement_id
+ON application_answer
+FOR EACH ROW
+EXECUTE FUNCTION fn_validate_application_question();
+
+-- ============================================================
+-- FUNCTION 05: VALIDATE RESUME OWNERSHIP
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_validate_application_resume()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    IF NEW.resume_version_id IS NOT NULL THEN
+
+        IF NOT EXISTS (
+
+            SELECT 1
+            FROM resume_version rv
+
+            WHERE rv.id = NEW.resume_version_id
+
+              AND rv.candidate_profile_id =
+                  NEW.candidate_profile_id
+
+              AND rv.deleted_at IS NULL
+
+        ) THEN
+
+            RAISE EXCEPTION
+                'Resume does not belong to the candidate or is deleted';
+
+        END IF;
+
+    END IF;
+
+    RETURN NEW;
+
+END;
+$$;
+
+
+CREATE TRIGGER trg_validate_application_resume
+BEFORE INSERT OR UPDATE OF
+    resume_version_id,
+    candidate_profile_id
+ON application
+FOR EACH ROW
+EXECUTE FUNCTION fn_validate_application_resume();
+
+
+-- ============================================================
+-- END OF INTEGRITY FUNCTIONS
+-- ============================================================
