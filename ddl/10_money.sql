@@ -709,3 +709,486 @@ CREATE TABLE profile_download_event (
 -- Status: Initial DDL implementation complete
 -- Financial integrity functions and testing pending
 -- ============================================================
+-- ============================================================
+-- PART 4: FINANCIAL INTEGRITY FUNCTIONS
+-- ============================================================
+
+-- ============================================================
+-- FUNCTION 01: PROTECT FINANCIAL HISTORY
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_money_protect_history()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    RAISE EXCEPTION
+        'Operation % is not allowed on append-only table %',
+        TG_OP,
+        TG_TABLE_NAME;
+
+END;
+$$;
+
+
+CREATE TRIGGER trg_wallet_ledger_protect
+BEFORE UPDATE OR DELETE OR TRUNCATE
+ON wallet_ledger_entry
+FOR EACH STATEMENT
+EXECUTE FUNCTION fn_money_protect_history();
+
+
+CREATE TRIGGER trg_refund_protect
+BEFORE UPDATE OR DELETE OR TRUNCATE
+ON refund
+FOR EACH STATEMENT
+EXECUTE FUNCTION fn_money_protect_history();
+
+
+CREATE TRIGGER trg_profile_download_protect
+BEFORE UPDATE OR DELETE OR TRUNCATE
+ON profile_download_event
+FOR EACH STATEMENT
+EXECUTE FUNCTION fn_money_protect_history();
+
+-- ============================================================
+-- FUNCTION 02: VALIDATE WALLET LEDGER ENTRY
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_money_validate_ledger()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+
+    v_kind TEXT;
+    v_account_id BIGINT;
+    v_original_amount NUMERIC(14,2);
+
+BEGIN
+
+    -- Validate the transaction type
+
+    SELECT ev.code
+    INTO v_kind
+
+    FROM enum_value ev
+
+    JOIN enum_type et
+        ON et.id = ev.enum_type_id
+
+    WHERE ev.id = NEW.entry_kind_enum_value_id
+      AND et.code = 'wallet_entry_kind';
+
+
+    IF NOT FOUND THEN
+
+        RAISE EXCEPTION
+            'Invalid wallet ledger entry type';
+
+    END IF;
+
+
+    -- Validate wallet ownership and existence
+
+    SELECT account_id
+    INTO v_account_id
+
+    FROM wallet
+
+    WHERE id = NEW.wallet_id
+      AND currency_id = NEW.currency_id
+      AND deleted_at IS NULL;
+
+
+    IF NOT FOUND THEN
+
+        RAISE EXCEPTION
+            'Wallet does not exist or is inactive';
+
+    END IF;
+
+
+    -- Recharge validation
+
+    IF v_kind = 'recharge' THEN
+
+        IF NEW.amount <= 0
+           OR NEW.payment_order_id IS NULL THEN
+
+            RAISE EXCEPTION
+                'Recharge requires a positive amount and payment order';
+
+        END IF;
+
+
+        IF NOT EXISTS (
+
+            SELECT 1
+
+            FROM payment_order po
+
+            JOIN enum_value ev
+                ON ev.id = po.status_enum_value_id
+
+            JOIN enum_type et
+                ON et.id = ev.enum_type_id
+
+            WHERE po.id = NEW.payment_order_id
+              AND po.account_id = v_account_id
+              AND po.currency_id = NEW.currency_id
+              AND po.amount = NEW.amount
+              AND po.paid_at IS NOT NULL
+              AND po.deleted_at IS NULL
+              AND et.code = 'payment_status'
+              AND ev.code = 'captured'
+
+        ) THEN
+
+            RAISE EXCEPTION
+                'Recharge requires a matching captured payment';
+
+        END IF;
+
+
+    -- Consumption validation
+
+    ELSIF v_kind = 'consume' THEN
+
+        IF NEW.amount >= 0
+           OR NEW.payment_order_id IS NOT NULL THEN
+
+            RAISE EXCEPTION
+                'Consumption requires a negative amount without a payment order';
+
+        END IF;
+
+
+    -- Refund validation
+
+    ELSIF v_kind = 'refund' THEN
+
+        -- Refund direction and reconciliation policy
+        -- must be confirmed before enabling this operation.
+
+        RAISE EXCEPTION
+            'Wallet refund posting policy is not configured';
+
+
+    -- Correction validation
+
+    ELSIF v_kind = 'correction' THEN
+
+        IF NEW.reverses_entry_id IS NULL THEN
+
+            RAISE EXCEPTION
+                'Correction must reference an original transaction';
+
+        END IF;
+
+
+        SELECT amount
+        INTO v_original_amount
+
+        FROM wallet_ledger_entry
+
+        WHERE id = NEW.reverses_entry_id
+          AND wallet_id = NEW.wallet_id
+          AND currency_id = NEW.currency_id;
+
+
+        IF NOT FOUND THEN
+
+            RAISE EXCEPTION
+                'Original ledger transaction not found';
+
+        END IF;
+
+
+        IF NEW.amount <> -v_original_amount THEN
+
+            RAISE EXCEPTION
+                'Correction must reverse the original amount';
+
+        END IF;
+
+
+    ELSE
+
+        RAISE EXCEPTION
+            'Unsupported ledger transaction type: %',
+            v_kind;
+
+    END IF;
+
+
+    -- Only corrections can reference previous entries
+
+    IF v_kind <> 'correction'
+       AND NEW.reverses_entry_id IS NOT NULL THEN
+
+        RAISE EXCEPTION
+            'Only correction entries may reverse a transaction';
+
+    END IF;
+
+
+    RETURN NEW;
+
+END;
+$$;
+
+
+CREATE TRIGGER trg_money_validate_ledger
+
+BEFORE INSERT
+ON wallet_ledger_entry
+
+FOR EACH ROW
+
+EXECUTE FUNCTION fn_money_validate_ledger();
+
+-- ============================================================
+-- PREVENT DUPLICATE RECHARGE FOR A PAYMENT ORDER
+-- ============================================================
+
+-- Under the provisional one-payment-per-recharge policy,
+-- a positive non-correction entry with a payment reference
+-- can occur only once.
+
+CREATE UNIQUE INDEX uq_wallet_ledger_payment_credit
+
+ON wallet_ledger_entry (payment_order_id)
+
+WHERE payment_order_id IS NOT NULL
+  AND amount > 0
+  AND reverses_entry_id IS NULL;
+-- ============================================================
+-- FUNCTION 03: AUTOMATIC WALLET BALANCE UPDATE
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_money_update_wallet_balance()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    UPDATE wallet
+
+    SET balance = balance + NEW.amount,
+
+        updated_at = NOW(),
+
+        updated_by = NEW.created_by
+
+    WHERE id = NEW.wallet_id
+
+      AND currency_id = NEW.currency_id
+
+      AND deleted_at IS NULL
+
+      AND balance + NEW.amount >= 0;
+
+
+    IF NOT FOUND THEN
+
+        RAISE EXCEPTION
+            'Insufficient wallet balance or invalid wallet';
+
+    END IF;
+
+
+    RETURN NEW;
+
+END;
+$$;
+
+
+CREATE TRIGGER trg_money_update_wallet_balance
+
+AFTER INSERT
+ON wallet_ledger_entry
+
+FOR EACH ROW
+
+EXECUTE FUNCTION fn_money_update_wallet_balance();
+
+-- ============================================================
+-- FUNCTION 04: VALIDATE REFUND AMOUNT
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_money_validate_refund()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+DECLARE
+
+    v_payment_amount NUMERIC(14,2);
+    v_refunded_amount NUMERIC;
+
+BEGIN
+
+    -- Until the acknowledgement lifecycle is resolved,
+    -- only acknowledged refunds may be recorded.
+
+    IF NEW.gateway_refund_reference IS NULL THEN
+
+        RAISE EXCEPTION
+            'Refund requires a confirmed gateway reference';
+
+    END IF;
+
+
+    -- Serialize refund operations for the same payment.
+    -- Updating the parent row also creates a write conflict
+    -- under stronger transaction isolation levels.
+
+    UPDATE payment_order po
+
+    SET updated_at = NOW(),
+        updated_by = NEW.created_by
+
+    WHERE po.id = NEW.payment_order_id
+
+      AND po.currency_id = NEW.currency_id
+
+      AND po.paid_at IS NOT NULL
+
+      AND po.deleted_at IS NULL
+
+      AND EXISTS (
+
+          SELECT 1
+          FROM enum_value ev
+
+          JOIN enum_type et
+              ON et.id = ev.enum_type_id
+
+          WHERE ev.id = po.status_enum_value_id
+            AND et.code = 'payment_status'
+            AND ev.code = 'captured'
+
+      )
+
+    RETURNING po.amount
+    INTO v_payment_amount;
+
+
+    IF NOT FOUND THEN
+
+        RAISE EXCEPTION
+            'Refund requires a captured payment';
+
+    END IF;
+
+
+    SELECT COALESCE(SUM(amount), 0)
+
+    INTO v_refunded_amount
+
+    FROM refund
+
+    WHERE payment_order_id = NEW.payment_order_id;
+
+
+    IF v_refunded_amount + NEW.amount > v_payment_amount THEN
+
+        RAISE EXCEPTION
+            'Total refund exceeds original payment amount';
+
+    END IF;
+
+
+    RETURN NEW;
+
+END;
+$$;
+
+
+CREATE TRIGGER trg_money_validate_refund
+
+BEFORE INSERT
+ON refund
+
+FOR EACH ROW
+
+EXECUTE FUNCTION fn_money_validate_refund();
+
+-- ============================================================
+-- FUNCTION 05: VALIDATE PROFILE DOWNLOAD DEBIT
+-- ============================================================
+
+CREATE OR REPLACE FUNCTION fn_money_validate_download()
+RETURNS TRIGGER
+LANGUAGE plpgsql
+AS $$
+BEGIN
+
+    IF NEW.credits_deducted > 0 THEN
+
+        IF NOT EXISTS (
+
+            SELECT 1
+
+            FROM wallet_ledger_entry wle
+
+            JOIN wallet w
+                ON w.id = wle.wallet_id
+
+            JOIN organisation org
+                ON org.account_id = w.account_id
+
+            JOIN enum_value ev
+                ON ev.id = wle.entry_kind_enum_value_id
+
+            JOIN enum_type et
+                ON et.id = ev.enum_type_id
+
+            WHERE wle.id = NEW.wallet_ledger_entry_id
+
+              AND org.id = NEW.organisation_id
+
+              AND wle.amount < 0
+
+              AND w.deleted_at IS NULL
+
+              AND et.code = 'wallet_entry_kind'
+
+              AND ev.code = 'consume'
+
+        ) THEN
+
+            RAISE EXCEPTION
+                'Profile download requires a valid consumption entry';
+
+        END IF;
+
+    END IF;
+
+
+    RETURN NEW;
+
+END;
+$$;
+
+
+CREATE TRIGGER trg_money_validate_download
+
+BEFORE INSERT
+ON profile_download_event
+
+FOR EACH ROW
+
+EXECUTE FUNCTION fn_money_validate_download();
+
+
+-- ============================================================
+-- END OF INITIAL MONEY MODULE IMPLEMENTATION
+-- Total tables: 9
+-- Functions: 5
+-- Triggers: 7
+-- Additional unique indexes: 1
+-- Integration and security validation pending
+-- ============================================================
+
