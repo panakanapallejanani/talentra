@@ -1,0 +1,10 @@
+{
+  "gig_overlap_attempts": 20,
+  "gig_overlap_rejected": 20,
+  "subscription_overlap_attempts": 10,
+  "subscription_overlap_rejected": 10,
+  "device_limit_attempts": 20,
+  "device_limit_rejected": 20,
+  "blocked_outreach_attempts": 10,
+  "blocked_outreach_rejected": 10
+}

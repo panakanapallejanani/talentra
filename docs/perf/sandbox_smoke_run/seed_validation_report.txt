@@ -1,0 +1,77 @@
+== 1. Orphan check: every FK constraint, anti-join (COPY ran with FK triggers off) ==
+ fks_checked | fks_with_orphans | orphan_rows 
+-------------+------------------+-------------
+         492 |                0 |           0
+
+ fk | tbl | orphans 
+----+-----+---------
+
+== 2. Sentinel check: NULL means missing, never 0 / empty string / NA ==
+                     check                      | count 
+------------------------------------------------+-------
+ job_requirement.salary_min = 0                 |     0
+ candidate_profile.expected_salary_min = 0      |     0
+ candidate_profile text fields empty/NA         |     0
+ candidate_profile.total_experience_months = -1 |     0
+ candidate_postal_code empty/NA                 |     0
+ salary disclosed but NULL salary               |     0
+ salary present but not disclosed               |     0
+
+== 3. Money has currency (companion currency column present and consistent) ==
+                      check                      | count 
+-------------------------------------------------+-------
+ job_requirement salary without currency         |     0
+ wallet_ledger_entry currency <> wallet currency |     0
+ wallet balance <> sum(ledger)                   |     0
+ negative wallet balance                         |     0
+ gig_earning_reference without currency          |     0
+ corrections not exactly reversing original      |     0
+
+== 4. Duplicate rate (target about 3 percent: rows sharing a dedupe_key) ==
+ profiles | rows_in_duplicate_groups | duplicate_pct 
+----------+--------------------------+---------------
+     1936 |                      126 |          3.20
+
+== 5. Enum coverage: enum codes never used by any seeded column ==
+ enum_codes | never_used 
+------------+------------
+        291 |          8
+
+     enum_type      |           unused_codes           
+--------------------+----------------------------------
+ billing_period     | monthly
+ entitlement        | resume_database_access, seats
+ legacy_source      | legacy_jobs, legacy_applications
+ session_end_reason | logout, revoked, replaced
+
+== 6. Domain lengths (rule group 3): longest values vs declared limits ==
+                      check                      | observed | limit 
+-------------------------------------------------+----------+-------
+ person name max chars                           |       14 |   150
+ email max chars                                 |       23 |   254
+ email not lowercase                             |        0 |     0
+ multilingual names (non-ASCII)                  |      880 |      
+ phone ciphertext decrypts to E.164 (sample 200) |      200 |   200
+
+== 7. Distributions ==
+               what               |  n   
+----------------------------------+------
+ applications                     | 7646
+ candidates                       | 2000
+ jobs                             |  200
+ skills per candidate (avg)       | 7.24
+ applications per job (median)    |   21
+ applications per job (max)       |  386
+ salary disclosed %               | 59.0
+ NULL optional (preferred_name) % | 15.1
+
+ application_status |  n   | pct  
+--------------------+------+------
+ rejected           | 3098 | 40.5
+ applied            | 1917 | 25.1
+ shortlisted        | 1512 | 19.8
+ interviewed        |  784 | 10.3
+ joined             |  202 |  2.6
+ offered            |  133 |  1.7
+
+== 8. Attempts that MUST be rejected (from seed/seed_attempts.json) ==

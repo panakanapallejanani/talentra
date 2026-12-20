@@ -1,0 +1,247 @@
+                                                                                 QUERY PLAN                                                                                 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Subquery Scan on a  (cost=11.68..13.57 rows=1 width=4) (actual time=16.694..16.716 rows=1 loops=1)
+   Buffers: shared hit=2674 read=12 dirtied=13
+   ->  Limit  (cost=11.68..13.32 rows=1 width=16) (actual time=10.188..10.209 rows=1 loops=1)
+         Buffers: shared hit=1109
+         ->  Merge Append  (cost=11.68..3182.97 rows=1924 width=16) (actual time=10.185..10.206 rows=1 loops=1)
+               Sort Key: application.job_requirement_id, application.id
+               Buffers: shared hit=1109
+               ->  Index Scan using application_p00_pkey on application_p00 application_1  (cost=0.14..60.55 rows=33 width=16) (actual time=0.243..0.243 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 1
+                     Buffers: shared hit=12
+               ->  Index Scan using application_p01_pkey on application_p01 application_2  (cost=0.14..73.92 rows=56 width=16) (actual time=0.150..0.150 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p02_pkey on application_p02 application_3  (cost=0.14..44.68 rows=27 width=16) (actual time=0.118..0.118 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p03_pkey on application_p03 application_4  (cost=0.14..22.57 rows=8 width=16) (actual time=0.219..0.220 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 7
+                     Buffers: shared hit=30
+               ->  Index Scan using application_p04_pkey on application_p04 application_5  (cost=0.14..37.99 rows=27 width=16) (actual time=0.117..0.117 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p05_pkey on application_p05 application_6  (cost=0.27..156.19 rows=102 width=16) (actual time=0.147..0.147 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=10
+               ->  Index Scan using application_p06_pkey on application_p06 application_7  (cost=0.14..59.21 rows=43 width=16) (actual time=0.208..0.209 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 5
+                     Buffers: shared hit=24
+               ->  Index Scan using application_p07_pkey on application_p07 application_8  (cost=0.14..25.78 rows=14 width=16) (actual time=0.204..0.204 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p08_pkey on application_p08 application_9  (cost=0.27..148.09 rows=109 width=16) (actual time=0.138..0.138 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=10
+               ->  Index Scan using application_p09_pkey on application_p09 application_10  (cost=0.14..78.47 rows=52 width=16) (actual time=0.181..0.182 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 4
+                     Buffers: shared hit=21
+               ->  Index Scan using application_p10_pkey on application_p10 application_11  (cost=0.14..41.74 rows=26 width=16) (actual time=0.114..0.114 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p11_pkey on application_p11 application_12  (cost=0.12..8.39 rows=1 width=16) (actual time=0.004..0.005 rows=0 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=1
+               ->  Index Scan using application_p12_pkey on application_p12 application_13  (cost=0.14..29.80 rows=15 width=16) (actual time=0.169..0.169 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p13_pkey on application_p13 application_14  (cost=0.14..28.46 rows=13 width=16) (actual time=0.179..0.179 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 4
+                     Buffers: shared hit=21
+               ->  Index Scan using application_p14_pkey on application_p14 application_15  (cost=0.14..29.53 rows=17 width=16) (actual time=0.146..0.146 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p15_pkey on application_p15 application_16  (cost=0.28..177.17 rows=127 width=16) (actual time=0.138..0.139 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 1
+                     Buffers: shared hit=13
+               ->  Index Scan using application_p16_pkey on application_p16 application_17  (cost=0.14..22.04 rows=7 width=16) (actual time=0.105..0.105 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p17_pkey on application_p17 application_18  (cost=0.12..8.39 rows=1 width=16) (actual time=0.005..0.005 rows=0 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=1
+               ->  Index Scan using application_p18_pkey on application_p18 application_19  (cost=0.13..12.93 rows=1 width=16) (actual time=0.141..0.141 rows=0 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 3
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p19_pkey on application_p19 application_20  (cost=0.14..25.25 rows=18 width=16) (actual time=0.189..0.189 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 4
+                     Buffers: shared hit=21
+               ->  Index Scan using application_p20_pkey on application_p20 application_21  (cost=0.14..35.85 rows=22 width=16) (actual time=0.187..0.187 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 4
+                     Buffers: shared hit=21
+               ->  Index Scan using application_p21_pkey on application_p21 application_22  (cost=0.27..122.25 rows=84 width=16) (actual time=0.216..0.216 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 6
+                     Buffers: shared hit=28
+               ->  Index Scan using application_p22_pkey on application_p22 application_23  (cost=0.14..67.33 rows=42 width=16) (actual time=0.176..0.176 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 4
+                     Buffers: shared hit=21
+               ->  Index Scan using application_p23_pkey on application_p23 application_24  (cost=0.15..97.63 rows=74 width=16) (actual time=0.243..0.243 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 9
+                     Buffers: shared hit=36
+               ->  Index Scan using application_p24_pkey on application_p24 application_25  (cost=0.14..54.76 rows=24 width=16) (actual time=0.230..0.230 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 7
+                     Buffers: shared hit=30
+               ->  Index Scan using application_p25_pkey on application_p25 application_26  (cost=0.14..59.48 rows=41 width=16) (actual time=0.125..0.126 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p26_pkey on application_p26 application_27  (cost=0.14..33.98 rows=11 width=16) (actual time=0.429..0.429 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 20
+                     Buffers: shared hit=69
+               ->  Index Scan using application_p27_pkey on application_p27 application_28  (cost=0.12..8.39 rows=1 width=16) (actual time=0.005..0.005 rows=0 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=1
+               ->  Index Scan using application_p28_pkey on application_p28 application_29  (cost=0.14..19.36 rows=6 width=16) (actual time=0.301..0.301 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 13
+                     Buffers: shared hit=48
+               ->  Index Scan using application_p29_pkey on application_p29 application_30  (cost=0.14..35.85 rows=19 width=16) (actual time=0.166..0.166 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p30_pkey on application_p30 application_31  (cost=0.14..34.78 rows=23 width=16) (actual time=0.172..0.172 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 4
+                     Buffers: shared hit=21
+               ->  Index Scan using application_p31_pkey on application_p31 application_32  (cost=0.13..13.20 rows=3 width=16) (actual time=0.103..0.103 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p32_pkey on application_p32 application_33  (cost=0.14..37.73 rows=19 width=16) (actual time=0.196..0.196 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p33_pkey on application_p33 application_34  (cost=0.14..24.18 rows=8 width=16) (actual time=0.201..0.201 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 6
+                     Buffers: shared hit=27
+               ->  Index Scan using application_p34_pkey on application_p34 application_35  (cost=0.15..103.77 rows=62 width=16) (actual time=0.111..0.112 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p35_pkey on application_p35 application_36  (cost=0.14..36.92 rows=25 width=16) (actual time=0.144..0.144 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 1
+                     Buffers: shared hit=12
+               ->  Index Scan using application_p36_pkey on application_p36 application_37  (cost=0.14..23.64 rows=14 width=16) (actual time=0.139..0.140 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p37_pkey on application_p37 application_38  (cost=0.12..8.39 rows=1 width=16) (actual time=0.006..0.006 rows=0 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=1
+               ->  Index Scan using application_p38_pkey on application_p38 application_39  (cost=0.14..41.20 rows=29 width=16) (actual time=0.137..0.137 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p39_pkey on application_p39 application_40  (cost=0.14..62.25 rows=43 width=16) (actual time=0.117..0.117 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p40_pkey on application_p40 application_41  (cost=0.13..12.66 rows=1 width=16) (actual time=0.108..0.108 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p41_pkey on application_p41 application_42  (cost=0.15..106.18 rows=77 width=16) (actual time=0.107..0.107 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p42_pkey on application_p42 application_43  (cost=0.27..118.33 rows=62 width=16) (actual time=0.203..0.203 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 6
+                     Buffers: shared hit=28
+               ->  Index Scan using application_p43_pkey on application_p43 application_44  (cost=0.13..14.27 rows=1 width=16) (actual time=0.238..0.238 rows=0 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 8
+                     Buffers: shared hit=30
+               ->  Index Scan using application_p44_pkey on application_p44 application_45  (cost=0.14..34.52 rows=15 width=16) (actual time=0.433..0.433 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 21
+                     Buffers: shared hit=72
+               ->  Index Scan using application_p45_pkey on application_p45 application_46  (cost=0.14..22.04 rows=5 width=16) (actual time=0.214..0.214 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 7
+                     Buffers: shared hit=30
+               ->  Index Scan using application_p46_pkey on application_p46 application_47  (cost=0.14..69.64 rows=47 width=16) (actual time=0.172..0.172 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 4
+                     Buffers: shared hit=21
+               ->  Index Scan using application_p47_pkey on application_p47 application_48  (cost=0.13..13.47 rows=2 width=16) (actual time=0.161..0.161 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p48_pkey on application_p48 application_49  (cost=0.14..16.68 rows=4 width=16) (actual time=0.154..0.154 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p49_pkey on application_p49 application_50  (cost=0.14..55.02 rows=36 width=16) (actual time=0.137..0.137 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p50_pkey on application_p50 application_51  (cost=0.14..26.32 rows=13 width=16) (actual time=0.219..0.219 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 7
+                     Buffers: shared hit=30
+               ->  Index Scan using application_p51_pkey on application_p51 application_52  (cost=0.14..25.25 rows=15 width=16) (actual time=0.109..0.109 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p52_pkey on application_p52 application_53  (cost=0.14..77.67 rows=51 width=16) (actual time=0.183..0.183 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 5
+                     Buffers: shared hit=24
+               ->  Index Scan using application_p53_pkey on application_p53 application_54  (cost=0.14..22.84 rows=11 width=16) (actual time=0.142..0.142 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 1
+                     Buffers: shared hit=12
+               ->  Index Scan using application_p54_pkey on application_p54 application_55  (cost=0.14..29.26 rows=20 width=16) (actual time=0.117..0.117 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p55_pkey on application_p55 application_56  (cost=0.14..50.04 rows=43 width=16) (actual time=0.110..0.110 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p56_pkey on application_p56 application_57  (cost=0.15..104.30 rows=77 width=16) (actual time=0.105..0.105 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p57_pkey on application_p57 application_58  (cost=0.27..131.86 rows=102 width=16) (actual time=0.206..0.206 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 3
+                     Buffers: shared hit=19
+               ->  Index Scan using application_p58_pkey on application_p58 application_59  (cost=0.14..55.56 rows=41 width=16) (actual time=0.132..0.132 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 1
+                     Buffers: shared hit=12
+               ->  Index Scan using application_p59_pkey on application_p59 application_60  (cost=0.14..28.19 rows=14 width=16) (actual time=0.134..0.135 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p60_pkey on application_p60 application_61  (cost=0.14..41.47 rows=26 width=16) (actual time=0.143..0.144 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=15
+               ->  Index Scan using application_p61_pkey on application_p61 application_62  (cost=0.14..21.50 rows=9 width=16) (actual time=0.142..0.142 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=9
+               ->  Index Scan using application_p62_pkey on application_p62 application_63  (cost=0.12..8.39 rows=1 width=16) (actual time=0.005..0.005 rows=0 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Buffers: shared hit=1
+               ->  Index Scan using application_p63_pkey on application_p63 application_64  (cost=0.14..16.15 rows=3 width=16) (actual time=0.164..0.164 rows=1 loops=1)
+                     Filter: (current_status_enum_value_id = fn_enum_id('application_status'::text, 'applied'::text))
+                     Rows Removed by Filter: 3
+                     Buffers: shared hit=18
+ Planning:
+   Buffers: shared hit=11174
+ Planning Time: 19.827 ms
+ Execution Time: 17.650 ms
+(243 rows)
+

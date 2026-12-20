@@ -1,0 +1,30 @@
+                                                                                  QUERY PLAN                                                                                   
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=362.32..362.35 rows=15 width=37) (actual time=0.480..0.483 rows=20 loops=1)
+   Buffers: shared hit=172 read=18
+   ->  Sort  (cost=362.32..362.35 rows=15 width=37) (actual time=0.479..0.480 rows=20 loops=1)
+         Sort Key: cp.last_active_at DESC NULLS LAST
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=172 read=18
+         ->  Nested Loop  (cost=5.53..362.02 rows=15 width=37) (actual time=0.106..0.452 rows=21 loops=1)
+               Buffers: shared hit=169 read=18
+               ->  Bitmap Heap Scan on candidate_profile cp  (cost=5.24..108.58 rows=41 width=37) (actual time=0.062..0.159 rows=42 loops=1)
+                     Recheck Cond: (current_city_id = 1)
+                     Filter: ((deleted_at IS NULL) AND (total_experience_months >= 24) AND (total_experience_months <= 72))
+                     Rows Removed by Filter: 85
+                     Heap Blocks: exact=55
+                     Buffers: shared hit=58 read=2
+                     ->  Bitmap Index Scan on idx_candidate_profile_current_city_id  (cost=0.00..5.23 rows=127 width=0) (actual time=0.050..0.051 rows=127 loops=1)
+                           Index Cond: (current_city_id = 1)
+                           Buffers: shared hit=3 read=2
+               ->  Index Scan using idx_candidate_skill_candidate_profile_id on candidate_skill s  (cost=0.29..6.18 rows=1 width=8) (actual time=0.007..0.007 rows=0 loops=42)
+                     Index Cond: (candidate_profile_id = cp.id)
+                     Filter: ((deleted_at IS NULL) AND (skill_id = 5))
+                     Rows Removed by Filter: 5
+                     Buffers: shared hit=111 read=16
+ Planning:
+   Buffers: shared hit=465
+ Planning Time: 1.060 ms
+ Execution Time: 0.536 ms
+(26 rows)
+

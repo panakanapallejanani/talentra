@@ -1,0 +1,31 @@
+                                                                                    QUERY PLAN                                                                                     
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ GroupAggregate  (cost=154.74..162.18 rows=331 width=29) (actual time=0.681..0.743 rows=52 loops=1)
+   Group Key: d.year_no, d.month_no, f.status_code
+   Buffers: shared hit=90
+   ->  Sort  (cost=154.74..155.56 rows=331 width=25) (actual time=0.675..0.691 rows=331 loops=1)
+         Sort Key: d.year_no, d.month_no, f.status_code
+         Sort Method: quicksort  Memory: 43kB
+         Buffers: shared hit=90
+         ->  Merge Join  (cost=111.72..140.88 rows=331 width=25) (actual time=0.377..0.540 rows=331 loops=1)
+               Merge Cond: (d.id = f.an_dim_date_id)
+               Buffers: shared hit=84
+               ->  Index Scan using an_dim_date_pkey on an_dim_date d  (cost=0.28..107.63 rows=2557 width=12) (actual time=0.009..0.129 rows=1098 loops=1)
+                     Buffers: shared hit=17
+               ->  Sort  (cost=86.84..87.67 rows=331 width=29) (actual time=0.264..0.281 rows=331 loops=1)
+                     Sort Key: f.an_dim_date_id
+                     Sort Method: quicksort  Memory: 43kB
+                     Buffers: shared hit=67
+                     ->  Bitmap Heap Scan on an_agg_daily_funnel f  (cost=6.85..72.99 rows=331 width=29) (actual time=0.043..0.180 rows=331 loops=1)
+                           Recheck Cond: (an_dim_organisation_id = 1)
+                           Heap Blocks: exact=62
+                           Buffers: shared hit=67
+                           ->  Bitmap Index Scan on idx_an_agg_daily_funnel_an_dim_organisation_id  (cost=0.00..6.76 rows=331 width=0) (actual time=0.029..0.029 rows=331 loops=1)
+                                 Index Cond: (an_dim_organisation_id = 1)
+                                 Buffers: shared hit=5
+ Planning:
+   Buffers: shared hit=306
+ Planning Time: 0.675 ms
+ Execution Time: 0.825 ms
+(27 rows)
+

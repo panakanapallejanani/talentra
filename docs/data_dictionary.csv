@@ -1,0 +1,1061 @@
+table,column,type,nullable,class,nullability_justification,foreign_key
+ui_language,code,varchar(10),NO,Public,,
+ui_language,display_name,varchar(100),NO,Public,,
+ui_language,is_default,boolean DEFAULT false,NO,Public,,
+ui_language,is_active,boolean DEFAULT true,NO,Public,,
+ui_language,sort_order,integer DEFAULT 0,NO,Public,,
+ui_language,created_at,timestamptz DEFAULT now(),NO,Internal,,
+ui_language,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+ui_language,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+ui_language,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+enum_type,code,varchar(60),NO,Public,,
+enum_type,description,varchar(200),NO,Public,,
+enum_type,created_at,timestamptz DEFAULT now(),NO,Internal,,
+enum_type,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+enum_type,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+enum_type,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+enum_value,enum_type_id,bigint,NO,Public,,FK -> enum_type.id ON DELETE CASCADE ON UPDATE RESTRICT
+enum_value,code,varchar(60),NO,Public,,
+enum_value,is_active,boolean DEFAULT true,NO,Public,,
+enum_value,sort_order,integer DEFAULT 0,NO,Public,,
+enum_value,created_at,timestamptz DEFAULT now(),NO,Internal,,
+enum_value,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+enum_value,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+enum_value,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+master_label,master_table_code,varchar(40),NO,Public,,
+master_label,master_id,bigint,NO,Public,,
+master_label,ui_language_id,bigint,NO,Public,,FK -> ui_language.id ON DELETE RESTRICT ON UPDATE RESTRICT
+master_label,label,varchar(300),NO,Public,,
+master_label,created_at,timestamptz DEFAULT now(),NO,Internal,,
+master_label,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+master_label,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+master_label,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+ui_label_key,label_key,varchar(150),NO,Public,,
+ui_label_key,context_note,varchar(200),YES,Public,optional hint for translators,
+ui_label_key,created_at,timestamptz DEFAULT now(),NO,Internal,,
+ui_label_key,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+ui_label_key,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+ui_label_key,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+ui_label_translation,ui_label_key_id,bigint,NO,Public,,FK -> ui_label_key.id ON DELETE CASCADE ON UPDATE RESTRICT
+ui_label_translation,ui_language_id,bigint,NO,Public,,FK -> ui_language.id ON DELETE RESTRICT ON UPDATE RESTRICT
+ui_label_translation,translated_text,varchar(1000),NO,Public,,
+ui_label_translation,created_at,timestamptz DEFAULT now(),NO,Internal,,
+ui_label_translation,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+ui_label_translation,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+ui_label_translation,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+currency,code,char(3),NO,Public,,
+currency,minor_units,smallint,NO,Public,,
+currency,is_active,boolean DEFAULT true,NO,Public,,
+currency,created_at,timestamptz DEFAULT now(),NO,Internal,,
+currency,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+currency,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+currency,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+country,iso2_code,char(2),NO,Public,,
+country,iso3_code,char(3),NO,Public,,
+country,display_name,varchar(150),NO,Public,,
+country,dial_code,varchar(6),NO,Public,,
+country,default_currency_id,bigint,YES,Public,not every territory has one,FK -> currency.id ON DELETE SET NULL ON UPDATE RESTRICT
+country,created_at,timestamptz DEFAULT now(),NO,Internal,,
+country,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+country,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+country,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+state_region,country_id,bigint,NO,Public,,FK -> country.id ON DELETE RESTRICT ON UPDATE RESTRICT
+state_region,code,varchar(10),NO,Public,,
+state_region,display_name,varchar(150),NO,Public,,
+state_region,created_at,timestamptz DEFAULT now(),NO,Internal,,
+state_region,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+state_region,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+state_region,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+city,state_region_id,bigint,NO,Public,,FK -> state_region.id ON DELETE RESTRICT ON UPDATE RESTRICT
+city,display_name,varchar(150),NO,Public,,
+city,latitude,"numeric(9,6)",YES,Public,optional geo service,
+city,longitude,"numeric(9,6)",YES,Public,optional geo service,
+city,coordinate_source_enum_value_id,bigint,YES,Public,only set when coordinates set,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+city,place_reference,varchar(100),YES,Public,"external map place id, optional",
+city,created_at,timestamptz DEFAULT now(),NO,Internal,,
+city,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+city,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+city,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+skill,display_name,varchar(150),NO,Public,,
+skill,skill_category_enum_value_id,bigint,NO,Public,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+skill,canonical_skill_id,bigint,YES,Public,NULL = canonical; set = alias of another skill,FK -> skill.id ON DELETE RESTRICT ON UPDATE RESTRICT
+skill,is_active,boolean DEFAULT true,NO,Public,,
+skill,created_at,timestamptz DEFAULT now(),NO,Internal,,
+skill,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+skill,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+skill,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+qualification,display_name,varchar(150),NO,Public,,
+qualification,level_enum_value_id,bigint,NO,Public,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+qualification,is_active,boolean DEFAULT true,NO,Public,,
+qualification,created_at,timestamptz DEFAULT now(),NO,Internal,,
+qualification,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+qualification,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+qualification,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+industry,display_name,varchar(150),NO,Public,,
+industry,parent_industry_id,bigint,YES,Public,NULL = top level,FK -> industry.id ON DELETE RESTRICT ON UPDATE RESTRICT
+industry,created_at,timestamptz DEFAULT now(),NO,Internal,,
+industry,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+industry,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+industry,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_role,display_name,varchar(150),NO,Public,,
+job_role,industry_id,bigint,YES,Public,generic roles are industry-neutral,FK -> industry.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_role,created_at,timestamptz DEFAULT now(),NO,Internal,,
+job_role,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_role,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+job_role,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+spoken_language,iso_code,varchar(10),NO,Public,,
+spoken_language,display_name,varchar(100),NO,Public,,
+spoken_language,created_at,timestamptz DEFAULT now(),NO,Internal,,
+spoken_language,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+spoken_language,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+spoken_language,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+app_user,email,varchar(254),NO,Personal,,
+app_user,account_id,bigint,YES,Internal,NULL for candidates and guests (no commercial account),FK -> account.id ON DELETE RESTRICT ON UPDATE RESTRICT
+app_user,user_type_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+app_user,display_name,varchar(150),NO,Internal,,
+app_user,preferred_language_id,bigint,NO,Internal,,FK -> ui_language.id ON DELETE RESTRICT ON UPDATE RESTRICT
+app_user,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+app_user,email_verified_at,timestamptz,YES,Personal,NULL until the event happens,
+app_user,last_login_at,timestamptz,YES,Internal,NULL until the event happens,
+app_user,created_at,timestamptz DEFAULT now(),NO,Internal,,
+app_user,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+app_user,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+app_user,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+app_user,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+credential,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE CASCADE ON UPDATE RESTRICT
+credential,credential_type_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+credential,secret_hash,varchar(255),NO,Sensitive,,
+credential,must_change,boolean DEFAULT false,NO,Internal,,
+credential,failed_attempts,smallint DEFAULT 0,NO,Internal,,
+credential,expires_on,date,YES,Internal,NULL = open-ended / ongoing / does not expire,
+credential,created_at,timestamptz DEFAULT now(),NO,Internal,,
+credential,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+credential,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+credential,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+role,code,varchar(60),NO,Internal,,
+role,description,varchar(200),NO,Internal,,
+role,is_system,boolean DEFAULT true,NO,Internal,,
+role,created_at,timestamptz DEFAULT now(),NO,Internal,,
+role,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+role,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+role,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+permission,code,varchar(100),NO,Internal,,
+permission,description,varchar(200),NO,Internal,,
+permission,created_at,timestamptz DEFAULT now(),NO,Internal,,
+permission,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+permission,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+permission,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+role_permission,role_id,bigint,NO,Internal,,FK -> role.id ON DELETE CASCADE ON UPDATE RESTRICT
+role_permission,permission_id,bigint,NO,Internal,,FK -> permission.id ON DELETE CASCADE ON UPDATE RESTRICT
+role_permission,created_at,timestamptz DEFAULT now(),NO,Internal,,
+role_permission,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+role_permission,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+role_permission,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+user_role,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE CASCADE ON UPDATE RESTRICT
+user_role,role_id,bigint,NO,Internal,,FK -> role.id ON DELETE RESTRICT ON UPDATE RESTRICT
+user_role,scope_organisation_id,bigint,YES,Internal,NULL = global role,FK -> organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+user_role,valid_from,date,NO,Internal,,
+user_role,valid_to,date,YES,Internal,NULL = open-ended / ongoing / does not expire,
+user_role,created_at,timestamptz DEFAULT now(),NO,Internal,,
+user_role,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+user_role,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+user_role,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+user_role,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+consent_record,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+consent_record,consent_type_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+consent_record,policy_version,varchar(20),NO,Internal,,
+consent_record,is_granted,boolean,NO,Internal,,
+consent_record,recorded_at,timestamptz DEFAULT now(),NO,Internal,,
+consent_record,source_ip,inet,YES,Personal,NULL when not captured,
+consent_record,created_at,timestamptz DEFAULT now(),NO,Internal,,
+consent_record,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+block_entry,blocker_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+block_entry,blocked_app_user_id,bigint,YES,Personal,exactly one of user / organisation is set,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+block_entry,blocked_organisation_id,bigint,YES,Internal,exactly one of user / organisation is set,FK -> organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+block_entry,unblocked_at,timestamptz,YES,Internal,NULL = block active,
+block_entry,created_at,timestamptz DEFAULT now(),NO,Internal,,
+block_entry,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+block_entry,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+block_entry,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+block_entry,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+audit_event,actor_app_user_id,bigint,YES,Personal,NULL for system actor,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+audit_event,action_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+audit_event,entity_table_code,varchar(60),NO,Internal,,
+audit_event,entity_id,bigint,YES,Internal,"NULL for non-entity actions e.g. failed login (polymorphic ref, deviation D3)",
+audit_event,occurred_at,timestamptz DEFAULT now(),NO,Internal,,
+audit_event,details,jsonb,YES,Personal,masked values only,
+audit_event,prev_hash,varchar(64),YES,Internal,NULL for first event; hash chain for tamper evidence,
+audit_event,created_at,timestamptz DEFAULT now(),NO,Internal,,
+audit_event,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+system_error_log,error_code,varchar(60),NO,Internal,,
+system_error_log,message,varchar(1000),NO,Internal,,
+system_error_log,context,jsonb,YES,Internal,scrubbed of PII,
+system_error_log,occurred_at,timestamptz DEFAULT now(),NO,Internal,,
+system_error_log,created_at,timestamptz DEFAULT now(),NO,Internal,,
+system_error_log,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_profile,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_profile,full_name,varchar(150),NO,Personal,,
+candidate_profile,preferred_name,varchar(150),YES,Personal,optional,
+candidate_profile,date_of_birth,date,YES,Personal,"optional, consent based",
+candidate_profile,gender_enum_value_id,bigint,YES,Internal,"optional, self declared",FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_profile,headline,varchar(200),YES,Personal,optional,
+candidate_profile,summary,varchar(2000),YES,Personal,optional free text,
+candidate_profile,current_city_id,bigint,YES,Internal,not yet provided at sign up,FK -> city.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_profile,total_experience_months,smallint,YES,Internal,"NULL = unknown, 0 = fresher",
+candidate_profile,notice_period_days,smallint,YES,Internal,NULL = unknown,
+candidate_profile,expected_salary_min,"numeric(14,2)",YES,Internal,NULL = not disclosed (never 0),
+candidate_profile,expected_salary_max,"numeric(14,2)",YES,Internal,NULL = not disclosed,
+candidate_profile,expected_salary_currency_id,bigint,YES,Internal,NULL only when no salary is stored,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_profile,salary_disclosure_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_profile,profile_completion_pct,"numeric(5,2) DEFAULT 0",NO,Internal,,
+candidate_profile,visibility_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_profile,last_active_at,timestamptz,YES,Internal,NULL until first activity,
+candidate_profile,dedupe_key,varchar(64),YES,Internal,"hash of normalised name+DOB+phone; non-unique, duplicate detection",
+candidate_profile,legacy_source_enum_value_id,bigint,YES,Internal,NULL for natively created profiles,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_profile,legacy_source_ref,varchar(64),YES,Internal,NULL for natively created profiles,
+candidate_profile,anonymised_at,timestamptz,YES,Internal,set when erased on request or inactivity,
+candidate_profile,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_profile,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_profile,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_profile,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_profile,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_phone,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_phone,country_id,bigint,NO,Internal,,FK -> country.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_phone,e164_number,bytea,NO,Sensitive,,
+candidate_phone,e164_hmac,bytea,NO,Sensitive,,
+candidate_phone,is_primary,boolean DEFAULT false,NO,Internal,,
+candidate_phone,verified_at,timestamptz,YES,Internal,NULL = not verified,
+candidate_phone,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_phone,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_phone,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_phone,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_phone,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_address,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_address,address_type_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_address,address_line,varchar(200),NO,Personal,,
+candidate_address,city_id,bigint,NO,Internal,,FK -> city.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_address,postal_code,varchar(12),YES,Personal,not used in every country,
+candidate_address,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_address,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_address,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_address,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_address,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_education,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_education,qualification_id,bigint,NO,Internal,,FK -> qualification.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_education,institution_name,varchar(200),NO,Internal,,
+candidate_education,field_of_study,varchar(150),YES,Internal,not always applicable,
+candidate_education,started_on,date,NO,Internal,,
+candidate_education,ended_on,date,YES,Internal,NULL = ongoing,
+candidate_education,grade_value,"numeric(5,2)",YES,Internal,NULL = not stated (normalised 0..100),
+candidate_education,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_education,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_education,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_education,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_education,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_work_experience,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_work_experience,organisation_name,varchar(200),NO,Internal,,
+candidate_work_experience,job_role_id,bigint,YES,Internal,NULL when title is not in master list,FK -> job_role.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_work_experience,job_title_text,varchar(150),NO,Internal,,
+candidate_work_experience,employment_type_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_work_experience,started_on,date,NO,Internal,,
+candidate_work_experience,ended_on,date,YES,Internal,NULL = current employer,
+candidate_work_experience,description,varchar(2000),YES,Internal,optional,
+candidate_work_experience,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_work_experience,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_work_experience,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_work_experience,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_work_experience,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_skill,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_skill,skill_id,bigint,NO,Internal,,FK -> skill.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_skill,proficiency_enum_value_id,bigint,YES,Internal,NULL = not self-assessed,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_skill,years_experience,"numeric(4,1)",YES,Internal,NULL = unknown,
+candidate_skill,last_used_on,date,YES,Internal,optional (Naukri IT-skills parity),
+candidate_skill,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_skill,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_skill,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_skill,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_skill,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_language,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_language,spoken_language_id,bigint,NO,Internal,,FK -> spoken_language.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_language,proficiency_enum_value_id,bigint,YES,Internal,NULL = not stated,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_language,can_read,boolean DEFAULT false,NO,Internal,,
+candidate_language,can_write,boolean DEFAULT false,NO,Internal,,
+candidate_language,can_speak,boolean DEFAULT false,NO,Internal,,
+candidate_language,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_language,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_language,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_language,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_language,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_project,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_project,project_kind_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_project,gig_assignment_id,bigint,YES,Internal,only for gig projects,FK -> gig_assignment.id ON DELETE SET NULL ON UPDATE RESTRICT
+candidate_project,title,varchar(200),NO,Internal,,
+candidate_project,role_title,varchar(150),YES,Internal,optional,
+candidate_project,started_on,date,NO,Internal,,
+candidate_project,ended_on,date,YES,Internal,NULL = ongoing,
+candidate_project,outcome,varchar(1000),YES,Internal,optional,
+candidate_project,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_project,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_project,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_project,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_project,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_identity_verification,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_identity_verification,provider_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_identity_verification,outcome_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_identity_verification,verification_token,varchar(200),NO,Sensitive,,
+candidate_identity_verification,verified_at,timestamptz,YES,Internal,NULL when outcome is failed or pending,
+candidate_identity_verification,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_identity_verification,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_identity_verification,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_identity_verification,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+resume_template,code,varchar(60),NO,Internal,,
+resume_template,display_name,varchar(100),NO,Internal,,
+resume_template,layout_definition,jsonb,NO,Internal,,
+resume_template,is_active,boolean DEFAULT true,NO,Internal,,
+resume_template,created_at,timestamptz DEFAULT now(),NO,Internal,,
+resume_template,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+resume_template,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+resume_template,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+resume_version,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+resume_version,resume_template_id,bigint,YES,Internal,NULL for uploaded files,FK -> resume_template.id ON DELETE RESTRICT ON UPDATE RESTRICT
+resume_version,version_no,integer,NO,Internal,,
+resume_version,content_language_id,bigint,YES,Internal,NULL when language unknown,FK -> spoken_language.id ON DELETE RESTRICT ON UPDATE RESTRICT
+resume_version,body_text,text,YES,Personal,unbounded (justified: resume body); NULL for file-only,
+resume_version,file_storage_key,varchar(300),YES,Internal,object store key; NULL for built resumes,
+resume_version,is_primary,boolean DEFAULT false,NO,Internal,,
+resume_version,created_at,timestamptz DEFAULT now(),NO,Internal,,
+resume_version,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+resume_version,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+resume_version,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+resume_version,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+assessment,title,varchar(200),NO,Internal,,
+assessment,skill_id,bigint,YES,Internal,generic assessments have no skill,FK -> skill.id ON DELETE RESTRICT ON UPDATE RESTRICT
+assessment,max_score,"numeric(6,2)",NO,Internal,,
+assessment,created_at,timestamptz DEFAULT now(),NO,Internal,,
+assessment,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+assessment,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+assessment,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_assessment,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_assessment,assessment_id,bigint,NO,Internal,,FK -> assessment.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_assessment,taken_at,timestamptz,NO,Internal,,
+candidate_assessment,score,"numeric(6,2)",NO,Internal,,
+candidate_assessment,is_self_assessed,boolean DEFAULT false,NO,Internal,,
+candidate_assessment,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_assessment,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_assessment,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_assessment,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_assessment,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+course,title,varchar(200),NO,Internal,,
+course,provider_name,varchar(150),NO,Internal,,
+course,skill_id,bigint,YES,Internal,optional,FK -> skill.id ON DELETE RESTRICT ON UPDATE RESTRICT
+course,duration_hours,smallint,YES,Internal,unknown for some,
+course,created_at,timestamptz DEFAULT now(),NO,Internal,,
+course,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+course,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+course,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+course_enrolment,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+course_enrolment,course_id,bigint,NO,Internal,,FK -> course.id ON DELETE RESTRICT ON UPDATE RESTRICT
+course_enrolment,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+course_enrolment,enrolled_on,date,NO,Internal,,
+course_enrolment,completed_on,date,YES,Internal,NULL until completed,
+course_enrolment,created_at,timestamptz DEFAULT now(),NO,Internal,,
+course_enrolment,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+course_enrolment,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+course_enrolment,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+course_enrolment,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+profile_view_event,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+profile_view_event,viewer_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+profile_view_event,viewer_organisation_id,bigint,YES,Internal,NULL for platform staff,FK -> organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+profile_view_event,source_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+profile_view_event,viewed_at,timestamptz DEFAULT now(),NO,Internal,,
+profile_view_event,created_at,timestamptz DEFAULT now(),NO,Internal,,
+profile_view_event,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+shortlist_bookmark,owner_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+shortlist_bookmark,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+shortlist_bookmark,kind_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+shortlist_bookmark,job_requirement_id,bigint,YES,Internal,bookmarks need not belong to a job,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+shortlist_bookmark,removed_at,timestamptz,YES,Internal,NULL = still active,
+shortlist_bookmark,created_at,timestamptz DEFAULT now(),NO,Internal,,
+shortlist_bookmark,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+shortlist_bookmark,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+shortlist_bookmark,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+shortlist_bookmark,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_activity_log,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_activity_log,activity_type_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_activity_log,device_id,bigint,YES,Internal,NULL for server-side events,FK -> device.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_activity_log,occurred_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_activity_log,details,jsonb,YES,Personal,event specific; NULL when none,
+candidate_activity_log,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_activity_log,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_certification,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_certification,title,varchar(200),NO,Internal,,
+candidate_certification,issuer_name,varchar(200),YES,Internal,NULL = not stated,
+candidate_certification,issued_on,date,YES,Internal,NULL = unknown,
+candidate_certification,expires_on,date,YES,Internal,NULL = does not expire,
+candidate_certification,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_certification,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_certification,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_certification,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_certification,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_preferred_location,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+candidate_preferred_location,city_id,bigint,NO,Internal,,FK -> city.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_preferred_location,priority_no,smallint,NO,Internal,,
+candidate_preferred_location,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_preferred_location,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_preferred_location,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_preferred_location,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+candidate_preferred_location,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+account,display_name,varchar(200),NO,Internal,,
+account,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+account,billing_email,varchar(254),NO,Personal,,
+account,base_currency_id,bigint,NO,Internal,,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+account,created_at,timestamptz DEFAULT now(),NO,Internal,,
+account,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+account,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+account,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+account,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+organisation,account_id,bigint,NO,Internal,,FK -> account.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation,parent_organisation_id,bigint,YES,Internal,NULL = root of the hierarchy,FK -> organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation,legal_name,varchar(250),NO,Internal,,
+organisation,trade_name,varchar(250),YES,Internal,NULL if same as legal name,
+organisation,org_type_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation,industry_id,bigint,YES,Internal,optional,FK -> industry.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation,verification_status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation,size_band_enum_value_id,bigint,YES,Internal,NULL = unknown,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation,created_at,timestamptz DEFAULT now(),NO,Internal,,
+organisation,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+organisation,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+organisation,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+organisation,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+organisation_location,organisation_id,bigint,NO,Internal,,FK -> organisation.id ON DELETE CASCADE ON UPDATE RESTRICT
+organisation_location,city_id,bigint,NO,Internal,,FK -> city.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation_location,address_line,varchar(200),NO,Personal,,
+organisation_location,is_head_office,boolean DEFAULT false,NO,Internal,,
+organisation_location,latitude,"numeric(9,6)",YES,Internal,optional geo,
+organisation_location,longitude,"numeric(9,6)",YES,Internal,optional geo,
+organisation_location,created_at,timestamptz DEFAULT now(),NO,Internal,,
+organisation_location,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+organisation_location,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+organisation_location,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+organisation_location,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+organisation_identifier,organisation_id,bigint,NO,Internal,,FK -> organisation.id ON DELETE CASCADE ON UPDATE RESTRICT
+organisation_identifier,country_id,bigint,NO,Internal,,FK -> country.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation_identifier,identifier_type_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation_identifier,identifier_value,bytea,NO,Sensitive,,
+organisation_identifier,identifier_hmac,bytea,NO,Sensitive,,
+organisation_identifier,verification_status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation_identifier,verified_at,timestamptz,YES,Internal,NULL until verified,
+organisation_identifier,created_at,timestamptz DEFAULT now(),NO,Internal,,
+organisation_identifier,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+organisation_identifier,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+organisation_identifier,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+organisation_identifier,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+organisation_recruiter_map,organisation_id,bigint,NO,Internal,,FK -> organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation_recruiter_map,recruiter_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+organisation_recruiter_map,valid_from,date,NO,Internal,,
+organisation_recruiter_map,valid_to,date,YES,Internal,NULL = current mapping,
+organisation_recruiter_map,created_at,timestamptz DEFAULT now(),NO,Internal,,
+organisation_recruiter_map,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+organisation_recruiter_map,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+organisation_recruiter_map,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+organisation_recruiter_map,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+account_admin,account_id,bigint,NO,Internal,,FK -> account.id ON DELETE CASCADE ON UPDATE RESTRICT
+account_admin,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+account_admin,is_primary,boolean DEFAULT false,NO,Internal,,
+account_admin,created_at,timestamptz DEFAULT now(),NO,Internal,,
+account_admin,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+account_admin,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+account_admin,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+account_admin,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+account_status_history,account_id,bigint,NO,Internal,,FK -> account.id ON DELETE RESTRICT ON UPDATE RESTRICT
+account_status_history,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+account_status_history,changed_at,timestamptz DEFAULT now(),NO,Internal,,
+account_status_history,created_at,timestamptz DEFAULT now(),NO,Internal,,
+account_status_history,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_requirement,organisation_id,bigint,NO,Internal,,FK -> organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,posted_by_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,category_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,title,varchar(200),NO,Public,,
+job_requirement,description,text,NO,Public,,
+job_requirement,description_language_id,bigint,YES,Internal,NULL when unknown,FK -> spoken_language.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,job_role_id,bigint,YES,Internal,optional,FK -> job_role.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,industry_id,bigint,YES,Internal,optional,FK -> industry.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,employment_type_enum_value_id,bigint,NO,Public,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,work_type_enum_value_id,bigint,NO,Public,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,publish_state_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,is_open_to_consultants,boolean DEFAULT false,NO,Internal,,
+job_requirement,salary_min,"numeric(14,2)",YES,Public,NULL = not disclosed (never 0),
+job_requirement,salary_max,"numeric(14,2)",YES,Public,NULL = not disclosed or no upper bound,
+job_requirement,salary_currency_id,bigint,YES,Public,NULL only when no salary stored,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement,min_experience_months,smallint,YES,Internal,NULL = no requirement,
+job_requirement,published_on,date,YES,Internal,NULL until published,
+job_requirement,expires_on,date,YES,Internal,NULL = no expiry,
+job_requirement,created_at,timestamptz DEFAULT now(),NO,Internal,,
+job_requirement,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_requirement,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+job_requirement,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_requirement,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+job_position,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE CASCADE ON UPDATE RESTRICT
+job_position,position_title,varchar(200),NO,Public,,
+job_position,vacancy_count,smallint,NO,Public,,
+job_position,filled_count,smallint DEFAULT 0,NO,Internal,,
+job_position,created_at,timestamptz DEFAULT now(),NO,Internal,,
+job_position,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_position,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+job_position,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_position,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+job_requirement_skill,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE CASCADE ON UPDATE RESTRICT
+job_requirement_skill,skill_id,bigint,NO,Internal,,FK -> skill.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement_skill,importance_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement_skill,min_years,"numeric(4,1)",YES,Internal,NULL = no minimum,
+job_requirement_skill,created_at,timestamptz DEFAULT now(),NO,Internal,,
+job_requirement_skill,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_requirement_skill,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+job_requirement_skill,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_requirement_location,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE CASCADE ON UPDATE RESTRICT
+job_requirement_location,city_id,bigint,NO,Internal,,FK -> city.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement_location,created_at,timestamptz DEFAULT now(),NO,Internal,,
+job_requirement_location,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_requirement_location,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+job_requirement_location,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_requirement_status_history,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement_status_history,from_status_enum_value_id,bigint,YES,Internal,NULL on creation,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement_status_history,to_status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_requirement_status_history,changed_at,timestamptz DEFAULT now(),NO,Internal,,
+job_requirement_status_history,created_at,timestamptz DEFAULT now(),NO,Internal,,
+job_requirement_status_history,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+questionnaire,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE CASCADE ON UPDATE RESTRICT
+questionnaire,title,varchar(200),NO,Internal,,
+questionnaire,created_at,timestamptz DEFAULT now(),NO,Internal,,
+questionnaire,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+questionnaire,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+questionnaire,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+questionnaire,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+questionnaire_question,questionnaire_id,bigint,NO,Internal,,FK -> questionnaire.id ON DELETE CASCADE ON UPDATE RESTRICT
+questionnaire_question,question_text,varchar(500),NO,Internal,,
+questionnaire_question,answer_type_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+questionnaire_question,is_required,boolean DEFAULT true,NO,Internal,,
+questionnaire_question,sort_order,integer DEFAULT 0,NO,Internal,,
+questionnaire_question,created_at,timestamptz DEFAULT now(),NO,Internal,,
+questionnaire_question,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+questionnaire_question,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+questionnaire_question,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+questionnaire_question,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+questionnaire_option,questionnaire_question_id,bigint,NO,Internal,,FK -> questionnaire_question.id ON DELETE CASCADE ON UPDATE RESTRICT
+questionnaire_option,option_text,varchar(300),NO,Internal,,
+questionnaire_option,is_knockout,boolean DEFAULT false,NO,Internal,,
+questionnaire_option,created_at,timestamptz DEFAULT now(),NO,Internal,,
+questionnaire_option,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+questionnaire_option,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+questionnaire_option,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+questionnaire_option,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+application,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application,current_status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application,resume_version_id,bigint,YES,Internal,NULL if applied with profile only,FK -> resume_version.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application,source_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application,applied_at,timestamptz DEFAULT now(),NO,Internal,,
+application,created_at,timestamptz DEFAULT now(),NO,Internal,,
+application,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+application,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+application,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+application,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+application_answer,application_id,bigint,NO,Internal,,
+application_answer,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application_answer,questionnaire_question_id,bigint,NO,Internal,,FK -> questionnaire_question.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application_answer,questionnaire_option_id,bigint,YES,Internal,NULL for free-text answers,FK -> questionnaire_option.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application_answer,answer_text,varchar(2000),YES,Personal,NULL for option answers,
+application_answer,created_at,timestamptz DEFAULT now(),NO,Internal,,
+application_answer,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+application_answer,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+application_answer,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+application_answer,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+application_status_history,application_id,bigint,NO,Internal,,
+application_status_history,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application_status_history,from_status_enum_value_id,bigint,YES,Internal,NULL on first status,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application_status_history,to_status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+application_status_history,changed_at,timestamptz DEFAULT now(),NO,Internal,,
+application_status_history,reason,varchar(500),YES,Internal,optional,
+application_status_history,created_at,timestamptz DEFAULT now(),NO,Internal,,
+application_status_history,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+interview,application_id,bigint,NO,Internal,,
+interview,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+interview,mode_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+interview,scheduled_start,timestamptz,NO,Internal,,
+interview,scheduled_end,timestamptz,NO,Internal,,
+interview,outcome_enum_value_id,bigint,YES,Internal,NULL until held,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+interview,created_at,timestamptz DEFAULT now(),NO,Internal,,
+interview,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+interview,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+interview,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+interview,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+offer,application_id,bigint,NO,Internal,,
+offer,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+offer,offered_salary,"numeric(14,2)",YES,Internal,NULL = not disclosed,
+offer,offered_currency_id,bigint,YES,Internal,required with salary,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+offer,offered_on,date,NO,Internal,,
+offer,response_enum_value_id,bigint,YES,Internal,NULL until candidate responds,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+offer,joining_on,date,YES,Internal,NULL until agreed,
+offer,created_at,timestamptz DEFAULT now(),NO,Internal,,
+offer,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+offer,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+offer,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+offer,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+job_shortlist,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_shortlist,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_shortlist,shortlisted_by_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_shortlist,origin_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_shortlist,created_at,timestamptz DEFAULT now(),NO,Internal,,
+job_shortlist,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_shortlist,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+job_shortlist,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_shortlist,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+candidate_job_search_history,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+candidate_job_search_history,query_text,varchar(300),YES,Personal,NULL for filter-only searches,
+candidate_job_search_history,filters,jsonb,YES,Internal,NULL if none,
+candidate_job_search_history,result_count,integer,NO,Internal,,
+candidate_job_search_history,searched_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_job_search_history,created_at,timestamptz DEFAULT now(),NO,Internal,,
+candidate_job_search_history,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+saved_job,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+saved_job,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+saved_job,created_at,timestamptz DEFAULT now(),NO,Internal,,
+saved_job,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+saved_job,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+saved_job,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+saved_job,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+gig_worker_profile,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_worker_profile,candidate_profile_id,bigint,YES,Personal,optional link when the same person is also a candidate,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_worker_profile,headline,varchar(200),NO,Personal,,
+gig_worker_profile,base_city_id,bigint,YES,Internal,optional,FK -> city.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_worker_profile,default_charge_rate,"numeric(14,2)",YES,Internal,NULL = not set,
+gig_worker_profile,rate_currency_id,bigint,YES,Internal,required with rate,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_worker_profile,rate_unit_enum_value_id,bigint,YES,Internal,required with rate,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_worker_profile,avg_rating,"numeric(3,2)",YES,Internal,"derived, NULL until rated",
+gig_worker_profile,created_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_worker_profile,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_worker_profile,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_worker_profile,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_worker_profile,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+gig_service_offering,gig_worker_profile_id,bigint,NO,Internal,,FK -> gig_worker_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+gig_service_offering,skill_id,bigint,NO,Internal,,FK -> skill.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_service_offering,charge_rate,"numeric(14,2)",YES,Internal,NULL = use profile default,
+gig_service_offering,rate_currency_id,bigint,YES,Internal,required with rate,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_service_offering,created_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_service_offering,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_service_offering,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_service_offering,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_service_offering,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+gig_availability,gig_worker_profile_id,bigint,NO,Internal,,FK -> gig_worker_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_availability,start_ts,timestamptz,NO,Internal,,
+gig_availability,end_ts,timestamptz,NO,Internal,,
+gig_availability,created_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_availability,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_availability,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_availability,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_availability,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+gig_request,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_request,window_start,timestamptz,NO,Internal,,
+gig_request,window_end,timestamptz,NO,Internal,,
+gig_request,price_model_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_request,price_amount,"numeric(14,2)",NO,Internal,,
+gig_request,price_currency_id,bigint,NO,Internal,,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_request,created_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_request,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_request,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_request,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_request,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+gig_application,gig_request_id,bigint,NO,Internal,,FK -> gig_request.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_application,gig_worker_profile_id,bigint,NO,Internal,,FK -> gig_worker_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_application,proposed_amount,"numeric(14,2)",YES,Internal,NULL = accept listed price,
+gig_application,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_application,decided_by_app_user_id,bigint,YES,Personal,NULL until requester decides,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_application,created_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_application,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_application,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_application,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_application,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+gig_assignment,gig_application_id,bigint,NO,Internal,,FK -> gig_application.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_assignment,gig_worker_profile_id,bigint,NO,Internal,,FK -> gig_worker_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_assignment,assigned_during,tstzrange,NO,Internal,,
+gig_assignment,handoff_reference,varchar(100),YES,Internal,NULL until external ack,
+gig_assignment,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_assignment,status_is_active,boolean DEFAULT true,NO,Internal,,
+gig_assignment,last_reconciled_at,timestamptz,YES,Internal,NULL = never reconciled,
+gig_assignment,created_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_assignment,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_assignment,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_assignment,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_assignment,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+gig_earning_reference,gig_assignment_id,bigint,NO,Internal,,FK -> gig_assignment.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_earning_reference,earning_kind_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_earning_reference,amount,"numeric(14,2)",NO,Internal,,
+gig_earning_reference,currency_id,bigint,NO,Internal,,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_earning_reference,external_event_id,varchar(100),NO,Internal,,
+gig_earning_reference,source_asof,timestamptz,NO,Internal,,
+gig_earning_reference,created_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_earning_reference,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_worker_list,requester_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_worker_list,gig_worker_profile_id,bigint,NO,Internal,,FK -> gig_worker_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_worker_list,list_kind_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_worker_list,created_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_worker_list,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_worker_list,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_worker_list,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_worker_list,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+gig_rating,gig_assignment_id,bigint,NO,Internal,,FK -> gig_assignment.id ON DELETE RESTRICT ON UPDATE RESTRICT
+gig_rating,rating_value,smallint,NO,Public,,
+gig_rating,comment_text,varchar(1000),YES,Personal,optional,
+gig_rating,created_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_rating,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_rating,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+gig_rating,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+gig_rating,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+licence,account_id,bigint,NO,Internal,,FK -> account.id ON DELETE RESTRICT ON UPDATE RESTRICT
+licence,subscription_id,bigint,YES,Internal,NULL for complimentary licences,FK -> subscription.id ON DELETE RESTRICT ON UPDATE RESTRICT
+licence,max_users,integer,NO,Internal,,
+licence,max_devices_per_user,integer,NO,Internal,,
+licence,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+licence,created_at,timestamptz DEFAULT now(),NO,Internal,,
+licence,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+licence,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+licence,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+licence,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+licence_seat,licence_id,bigint,NO,Internal,,FK -> licence.id ON DELETE RESTRICT ON UPDATE RESTRICT
+licence_seat,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+licence_seat,released_at,timestamptz,YES,Internal,NULL = seat held,
+licence_seat,created_at,timestamptz DEFAULT now(),NO,Internal,,
+licence_seat,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+licence_seat,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+licence_seat,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+licence_seat,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+device,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+device,device_fingerprint,varchar(128),NO,Personal,,
+device,device_label,varchar(100),YES,Personal,optional,
+device,registered_at,timestamptz DEFAULT now(),NO,Internal,,
+device,revoked_at,timestamptz,YES,Internal,NULL = active,
+device,created_at,timestamptz DEFAULT now(),NO,Internal,,
+device,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+device,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+device,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+device,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+user_session,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+user_session,device_id,bigint,NO,Internal,,FK -> device.id ON DELETE RESTRICT ON UPDATE RESTRICT
+user_session,licence_id,bigint,NO,Internal,,FK -> licence.id ON DELETE RESTRICT ON UPDATE RESTRICT
+user_session,session_token_hash,varchar(64),NO,Sensitive,,
+user_session,started_at,timestamptz DEFAULT now(),NO,Internal,,
+user_session,last_activity_at,timestamptz DEFAULT now(),NO,Internal,,
+user_session,ended_at,timestamptz,YES,Internal,NULL = active,
+user_session,end_reason_enum_value_id,bigint,YES,Internal,NULL while active,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+user_session,created_at,timestamptz DEFAULT now(),NO,Internal,,
+user_session,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+user_session,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+user_session,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+user_session,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+login_attempt,app_user_id,bigint,YES,Personal,NULL if email unknown,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+login_attempt,outcome_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+login_attempt,device_fingerprint,varchar(128),YES,Personal,not available before device registration,
+login_attempt,attempted_at,timestamptz DEFAULT now(),NO,Internal,,
+login_attempt,created_at,timestamptz DEFAULT now(),NO,Internal,,
+login_attempt,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+session_revocation,user_session_id,bigint,NO,Internal,,FK -> user_session.id ON DELETE RESTRICT ON UPDATE RESTRICT
+session_revocation,revoked_by_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+session_revocation,reason,varchar(300),YES,Internal,optional,
+session_revocation,revoked_at,timestamptz DEFAULT now(),NO,Internal,,
+session_revocation,created_at,timestamptz DEFAULT now(),NO,Internal,,
+session_revocation,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+sourcing_request,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_request,organisation_id,bigint,NO,Internal,,FK -> organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_request,requested_by_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_request,consultant_app_user_id,bigint,YES,Personal,NULL = broadcast to consultants,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_request,open_to_consultants,boolean DEFAULT true,NO,Internal,,
+sourcing_request,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_request,created_at,timestamptz DEFAULT now(),NO,Internal,,
+sourcing_request,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+sourcing_request,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+sourcing_request,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+sourcing_request,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+sourcing_decision,sourcing_request_id,bigint,NO,Internal,,FK -> sourcing_request.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_decision,decided_by_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_decision,decision_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_decision,reason,varchar(500),YES,Internal,optional,
+sourcing_decision,decided_at,timestamptz DEFAULT now(),NO,Internal,,
+sourcing_decision,created_at,timestamptz DEFAULT now(),NO,Internal,,
+sourcing_decision,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+sourcing_shortlist_entry,sourcing_request_id,bigint,NO,Internal,,FK -> sourcing_request.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_shortlist_entry,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_shortlist_entry,job_shortlist_id,bigint,YES,Internal,NULL until employer accepts,FK -> job_shortlist.id ON DELETE RESTRICT ON UPDATE RESTRICT
+sourcing_shortlist_entry,created_at,timestamptz DEFAULT now(),NO,Internal,,
+sourcing_shortlist_entry,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+sourcing_shortlist_entry,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+sourcing_shortlist_entry,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+sourcing_shortlist_entry,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+outreach_batch,sender_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+outreach_batch,job_requirement_id,bigint,YES,Internal,NULL for generic outreach,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+outreach_batch,channel_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+outreach_batch,credit_ledger_entry_id,bigint,YES,Internal,NULL for free-tier outreach,FK -> wallet_ledger_entry.id ON DELETE RESTRICT ON UPDATE RESTRICT
+outreach_batch,sent_at,timestamptz,YES,Internal,NULL = draft,
+outreach_batch,created_at,timestamptz DEFAULT now(),NO,Internal,,
+outreach_batch,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+outreach_batch,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+outreach_batch,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+outreach_batch,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+outreach_recipient,outreach_batch_id,bigint,NO,Internal,,FK -> outreach_batch.id ON DELETE CASCADE ON UPDATE RESTRICT
+outreach_recipient,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+outreach_recipient,delivery_status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+outreach_recipient,created_at,timestamptz DEFAULT now(),NO,Internal,,
+outreach_recipient,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+outreach_recipient,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+outreach_recipient,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+outreach_recipient,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+plan,code,varchar(60),NO,Public,,
+plan,display_name,varchar(100),NO,Public,,
+plan,price,"numeric(14,2)",NO,Public,,
+plan,currency_id,bigint,NO,Public,,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+plan,billing_period_enum_value_id,bigint,NO,Public,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+plan,created_at,timestamptz DEFAULT now(),NO,Internal,,
+plan,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+plan,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+plan,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+plan_entitlement,plan_id,bigint,NO,Public,,FK -> plan.id ON DELETE CASCADE ON UPDATE RESTRICT
+plan_entitlement,entitlement_enum_value_id,bigint,NO,Public,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+plan_entitlement,limit_value,integer,YES,Public,NULL = unlimited,
+plan_entitlement,created_at,timestamptz DEFAULT now(),NO,Internal,,
+plan_entitlement,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+plan_entitlement,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+plan_entitlement,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+subscription,account_id,bigint,NO,Internal,,FK -> account.id ON DELETE RESTRICT ON UPDATE RESTRICT
+subscription,plan_id,bigint,NO,Internal,,FK -> plan.id ON DELETE RESTRICT ON UPDATE RESTRICT
+subscription,licence_scope_id,bigint,NO,Internal,,
+subscription,starts_on,date,NO,Internal,,
+subscription,ends_on,date,NO,Internal,,
+subscription,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+subscription,cancelled_at,timestamptz,YES,Internal,NULL = not cancelled,
+subscription,created_at,timestamptz DEFAULT now(),NO,Internal,,
+subscription,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+subscription,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+subscription,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+subscription,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+wallet,account_id,bigint,NO,Internal,,FK -> account.id ON DELETE RESTRICT ON UPDATE RESTRICT
+wallet,currency_id,bigint,NO,Internal,,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+wallet,balance,"numeric(14,2) DEFAULT 0",NO,Internal,,
+wallet,created_at,timestamptz DEFAULT now(),NO,Internal,,
+wallet,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+wallet,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+wallet,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+wallet,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+payment_order,account_id,bigint,NO,Internal,,FK -> account.id ON DELETE RESTRICT ON UPDATE RESTRICT
+payment_order,gateway_reference,varchar(100),NO,Sensitive,,
+payment_order,amount,"numeric(14,2)",NO,Internal,,
+payment_order,currency_id,bigint,NO,Internal,,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+payment_order,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+payment_order,paid_at,timestamptz,YES,Internal,NULL until captured,
+payment_order,created_at,timestamptz DEFAULT now(),NO,Internal,,
+payment_order,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+payment_order,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+payment_order,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+payment_order,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+wallet_ledger_entry,wallet_id,bigint,NO,Internal,,FK -> wallet.id ON DELETE RESTRICT ON UPDATE RESTRICT
+wallet_ledger_entry,entry_kind_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+wallet_ledger_entry,amount,"numeric(14,2)",NO,Internal,,
+wallet_ledger_entry,currency_id,bigint,NO,Internal,,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+wallet_ledger_entry,reverses_entry_id,bigint,YES,Internal,NULL unless a correction,FK -> wallet_ledger_entry.id ON DELETE RESTRICT ON UPDATE RESTRICT
+wallet_ledger_entry,payment_order_id,bigint,YES,Internal,NULL for consumption entries,FK -> payment_order.id ON DELETE RESTRICT ON UPDATE RESTRICT
+wallet_ledger_entry,idempotency_key,varchar(100),NO,Internal,,
+wallet_ledger_entry,created_for_ref,varchar(100),YES,Internal,optional business reference,
+wallet_ledger_entry,created_at,timestamptz DEFAULT now(),NO,Internal,,
+wallet_ledger_entry,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+invoice,payment_order_id,bigint,NO,Internal,,FK -> payment_order.id ON DELETE RESTRICT ON UPDATE RESTRICT
+invoice,invoice_number,varchar(40),NO,Internal,,
+invoice,tax_amount,"numeric(14,2)",NO,Internal,,
+invoice,total_amount,"numeric(14,2)",NO,Internal,,
+invoice,currency_id,bigint,NO,Internal,,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+invoice,issued_on,date,NO,Internal,,
+invoice,created_at,timestamptz DEFAULT now(),NO,Internal,,
+invoice,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+invoice,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+invoice,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+invoice,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+refund,payment_order_id,bigint,NO,Internal,,FK -> payment_order.id ON DELETE RESTRICT ON UPDATE RESTRICT
+refund,amount,"numeric(14,2)",NO,Internal,,
+refund,currency_id,bigint,NO,Internal,,FK -> currency.id ON DELETE RESTRICT ON UPDATE RESTRICT
+refund,gateway_refund_reference,varchar(100),YES,Sensitive,NULL until gateway ack,
+refund,refunded_at,timestamptz DEFAULT now(),NO,Internal,,
+refund,created_at,timestamptz DEFAULT now(),NO,Internal,,
+refund,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+profile_download_event,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE RESTRICT ON UPDATE RESTRICT
+profile_download_event,downloader_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+profile_download_event,organisation_id,bigint,NO,Internal,,FK -> organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+profile_download_event,wallet_ledger_entry_id,bigint,YES,Internal,NULL when entitlement covers it,FK -> wallet_ledger_entry.id ON DELETE RESTRICT ON UPDATE RESTRICT
+profile_download_event,credits_deducted,integer,NO,Internal,,
+profile_download_event,downloaded_at,timestamptz DEFAULT now(),NO,Internal,,
+profile_download_event,created_at,timestamptz DEFAULT now(),NO,Internal,,
+profile_download_event,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+notification_preference,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE CASCADE ON UPDATE RESTRICT
+notification_preference,channel_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+notification_preference,topic_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+notification_preference,is_enabled,boolean DEFAULT true,NO,Internal,,
+notification_preference,created_at,timestamptz DEFAULT now(),NO,Internal,,
+notification_preference,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+notification_preference,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+notification_preference,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+notification_preference,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+job_alert,candidate_profile_id,bigint,NO,Personal,,FK -> candidate_profile.id ON DELETE CASCADE ON UPDATE RESTRICT
+job_alert,criteria,jsonb,NO,Internal,,
+job_alert,frequency_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+job_alert,created_at,timestamptz DEFAULT now(),NO,Internal,,
+job_alert,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_alert,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+job_alert,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+job_alert,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+privacy_setting,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+privacy_setting,setting_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+privacy_setting,value_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+privacy_setting,created_at,timestamptz DEFAULT now(),NO,Internal,,
+privacy_setting,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+privacy_setting,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+privacy_setting,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+privacy_setting,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+notification,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+notification,template_key_id,bigint,NO,Internal,,FK -> ui_label_key.id ON DELETE RESTRICT ON UPDATE RESTRICT
+notification,payload,jsonb,YES,Personal,minimal; NULL when the template needs no data,
+notification,created_for_event_ref,varchar(100),NO,Internal,,
+notification,read_at,timestamptz,YES,Internal,NULL = unread,
+notification,created_at,timestamptz DEFAULT now(),NO,Internal,,
+notification,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+notification,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+notification,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+notification,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+notification_delivery,notification_id,bigint,NO,Internal,,FK -> notification.id ON DELETE RESTRICT ON UPDATE RESTRICT
+notification_delivery,channel_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+notification_delivery,provider_message_id,varchar(100),YES,Internal,NULL until provider ack,
+notification_delivery,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+notification_delivery,status_at,timestamptz DEFAULT now(),NO,Internal,,
+notification_delivery,created_at,timestamptz DEFAULT now(),NO,Internal,,
+notification_delivery,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+community_post,author_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+community_post,body,varchar(4000),NO,Public,,
+community_post,content_language_id,bigint,YES,Internal,NULL = unknown,FK -> spoken_language.id ON DELETE RESTRICT ON UPDATE RESTRICT
+community_post,created_at,timestamptz DEFAULT now(),NO,Internal,,
+community_post,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+community_post,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+community_post,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+community_post,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+post_reaction,community_post_id,bigint,NO,Public,,FK -> community_post.id ON DELETE CASCADE ON UPDATE RESTRICT
+post_reaction,app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+post_reaction,reaction_enum_value_id,bigint,NO,Public,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+post_reaction,created_at,timestamptz DEFAULT now(),NO,Internal,,
+post_reaction,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+post_reaction,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+post_reaction,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+support_ticket,raised_by_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+support_ticket,subject,varchar(200),NO,Internal,,
+support_ticket,description,varchar(4000),NO,Internal,,
+support_ticket,status_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+support_ticket,assigned_to_app_user_id,bigint,YES,Personal,NULL = unassigned,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+support_ticket,created_at,timestamptz DEFAULT now(),NO,Internal,,
+support_ticket,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+support_ticket,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+support_ticket,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+support_ticket,deleted_at,timestamptz,YES,Internal,NULL = live row (soft delete),
+faq_entry,question_key_id,bigint,NO,Public,,FK -> ui_label_key.id ON DELETE RESTRICT ON UPDATE RESTRICT
+faq_entry,answer_key_id,bigint,NO,Public,,FK -> ui_label_key.id ON DELETE RESTRICT ON UPDATE RESTRICT
+faq_entry,is_active,boolean DEFAULT true,NO,Public,,
+faq_entry,created_at,timestamptz DEFAULT now(),NO,Internal,,
+faq_entry,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+faq_entry,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+faq_entry,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+referral_event,referrer_app_user_id,bigint,NO,Personal,,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+referral_event,referred_app_user_id,bigint,YES,Personal,NULL until sign-up,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+referral_event,referral_code,varchar(40),NO,Internal,,
+referral_event,occurred_at,timestamptz DEFAULT now(),NO,Internal,,
+referral_event,created_at,timestamptz DEFAULT now(),NO,Internal,,
+referral_event,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+social_share_event,app_user_id,bigint,YES,Personal,NULL for guests,FK -> app_user.id ON DELETE RESTRICT ON UPDATE RESTRICT
+social_share_event,job_requirement_id,bigint,NO,Internal,,FK -> job_requirement.id ON DELETE RESTRICT ON UPDATE RESTRICT
+social_share_event,network_enum_value_id,bigint,NO,Internal,,FK -> enum_value.id ON DELETE RESTRICT ON UPDATE RESTRICT
+social_share_event,shared_at,timestamptz DEFAULT now(),NO,Internal,,
+social_share_event,created_at,timestamptz DEFAULT now(),NO,Internal,,
+social_share_event,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_dim_date,date_key,integer,NO,Internal,,
+analytics.an_dim_date,calendar_date,date,NO,Internal,,
+analytics.an_dim_date,year_no,smallint,NO,Internal,,
+analytics.an_dim_date,quarter_no,smallint,NO,Internal,,
+analytics.an_dim_date,month_no,smallint,NO,Internal,,
+analytics.an_dim_date,day_no,smallint,NO,Internal,,
+analytics.an_dim_date,iso_week_no,smallint,NO,Internal,,
+analytics.an_dim_date,is_weekend,boolean,NO,Internal,,
+analytics.an_dim_date,created_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_dim_date,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_dim_date,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_dim_date,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_dim_job,job_requirement_id,bigint,NO,Internal,,
+analytics.an_dim_job,title,varchar(200),NO,Internal,,
+analytics.an_dim_job,category_code,varchar(60),NO,Internal,,
+analytics.an_dim_job,valid_from,timestamptz,NO,Internal,,
+analytics.an_dim_job,valid_to,timestamptz,YES,Internal,NULL = current row,
+analytics.an_dim_job,is_current,boolean DEFAULT true,NO,Internal,,
+analytics.an_dim_job,created_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_dim_job,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_dim_job,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_dim_job,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_dim_candidate,candidate_profile_id,bigint,NO,Internal,,
+analytics.an_dim_candidate,experience_band,varchar(30),YES,Internal,NULL = unknown experience,
+analytics.an_dim_candidate,city_code,varchar(40),YES,Internal,NULL = unknown city,
+analytics.an_dim_candidate,valid_from,timestamptz,NO,Internal,,
+analytics.an_dim_candidate,valid_to,timestamptz,YES,Internal,NULL = current row,
+analytics.an_dim_candidate,is_current,boolean DEFAULT true,NO,Internal,,
+analytics.an_dim_candidate,created_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_dim_candidate,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_dim_candidate,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_dim_candidate,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_dim_organisation,organisation_id,bigint,NO,Internal,,
+analytics.an_dim_organisation,industry_code,varchar(60),YES,Internal,NULL = unknown industry,
+analytics.an_dim_organisation,valid_from,timestamptz,NO,Internal,,
+analytics.an_dim_organisation,valid_to,timestamptz,YES,Internal,NULL = current row,
+analytics.an_dim_organisation,is_current,boolean DEFAULT true,NO,Internal,,
+analytics.an_dim_organisation,created_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_dim_organisation,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_dim_organisation,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_dim_organisation,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_fact_application,application_id,bigint,NO,Internal,,
+analytics.an_fact_application,an_dim_date_id,bigint,NO,Internal,,FK -> an_dim_date.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_fact_application,an_dim_job_id,bigint,NO,Internal,,FK -> an_dim_job.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_fact_application,an_dim_candidate_id,bigint,NO,Internal,,FK -> an_dim_candidate.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_fact_application,an_dim_organisation_id,bigint,NO,Internal,,FK -> an_dim_organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_fact_application,status_code,varchar(60),NO,Internal,,
+analytics.an_fact_application,application_count,integer DEFAULT 1,NO,Internal,,
+analytics.an_fact_application,days_to_status,integer,YES,Internal,NULL for non-terminal,
+analytics.an_fact_application,created_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_fact_application,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_fact_application,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_fact_application,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_fact_wallet_txn,ledger_entry_id,bigint,NO,Internal,,
+analytics.an_fact_wallet_txn,an_dim_date_id,bigint,NO,Internal,,FK -> an_dim_date.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_fact_wallet_txn,an_dim_organisation_id,bigint,NO,Internal,,FK -> an_dim_organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_fact_wallet_txn,entry_kind_code,varchar(60),NO,Internal,,
+analytics.an_fact_wallet_txn,amount,"numeric(14,2)",NO,Internal,,
+analytics.an_fact_wallet_txn,currency_code,char(3),NO,Internal,,
+analytics.an_fact_wallet_txn,created_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_fact_wallet_txn,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_fact_wallet_txn,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_fact_wallet_txn,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_fact_gig_fulfilment,gig_assignment_id,bigint,NO,Internal,,
+analytics.an_fact_gig_fulfilment,an_dim_date_id,bigint,NO,Internal,,FK -> an_dim_date.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_fact_gig_fulfilment,an_dim_job_id,bigint,NO,Internal,,FK -> an_dim_job.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_fact_gig_fulfilment,earned_amount,"numeric(14,2)",YES,Internal,NULL until reconciled,
+analytics.an_fact_gig_fulfilment,currency_code,char(3),YES,Internal,NULL until reconciled,
+analytics.an_fact_gig_fulfilment,created_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_fact_gig_fulfilment,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_fact_gig_fulfilment,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_fact_gig_fulfilment,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_agg_daily_funnel,an_dim_date_id,bigint,NO,Internal,,FK -> an_dim_date.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_agg_daily_funnel,an_dim_organisation_id,bigint,NO,Internal,,FK -> an_dim_organisation.id ON DELETE RESTRICT ON UPDATE RESTRICT
+analytics.an_agg_daily_funnel,status_code,varchar(60),NO,Internal,,
+analytics.an_agg_daily_funnel,application_count,integer,NO,Internal,,
+analytics.an_agg_daily_funnel,refreshed_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_agg_daily_funnel,created_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_agg_daily_funnel,created_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,
+analytics.an_agg_daily_funnel,updated_at,timestamptz DEFAULT now(),NO,Internal,,
+analytics.an_agg_daily_funnel,updated_by,bigint DEFAULT fn_current_user_id(),NO,Internal,,

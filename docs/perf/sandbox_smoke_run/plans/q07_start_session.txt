@@ -1,0 +1,27 @@
+                                                              QUERY PLAN                                                               
+---------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=2.02..3.20 rows=1 width=32) (actual time=4.245..4.248 rows=1 loops=1)
+   Buffers: shared hit=1178 read=3 dirtied=5
+   ->  Nested Loop  (cost=2.02..9.11 rows=6 width=32) (actual time=4.244..4.246 rows=1 loops=1)
+         Buffers: shared hit=1178 read=3 dirtied=5
+         ->  Hash Join  (cost=1.88..4.98 rows=6 width=24) (actual time=0.038..0.039 rows=1 loops=1)
+               Hash Cond: ((s.app_user_id = ls.app_user_id) AND (s.licence_id = ls.licence_id))
+               Buffers: shared hit=2
+               ->  Seq Scan on user_session s  (cost=0.00..2.71 rows=45 width=24) (actual time=0.007..0.007 rows=1 loops=1)
+                     Filter: (ended_at IS NULL)
+                     Buffers: shared hit=1
+               ->  Hash  (cost=1.35..1.35 rows=35 width=16) (actual time=0.015..0.015 rows=35 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 10kB
+                     Buffers: shared hit=1
+                     ->  Seq Scan on licence_seat ls  (cost=0.00..1.35 rows=35 width=16) (actual time=0.003..0.006 rows=35 loops=1)
+                           Buffers: shared hit=1
+         ->  Index Only Scan using device_pkey on device d  (cost=0.14..0.43 rows=1 width=8) (actual time=0.006..0.006 rows=1 loops=1)
+               Index Cond: (id = s.device_id)
+               Heap Fetches: 1
+               Buffers: shared hit=2
+ Planning:
+   Buffers: shared hit=449
+ Planning Time: 1.147 ms
+ Execution Time: 4.709 ms
+(23 rows)
+

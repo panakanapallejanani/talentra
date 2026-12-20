@@ -1,0 +1,18 @@
+                                                                   QUERY PLAN                                                                   
+------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop  (cost=0.56..16.86 rows=1 width=105) (actual time=0.143..0.144 rows=1 loops=1)
+   Buffers: shared hit=12
+   ->  Index Scan using uq_app_user_email on app_user u  (cost=0.28..8.30 rows=1 width=16) (actual time=0.011..0.012 rows=1 loops=1)
+         Index Cond: ((email)::text = 'cand1@mail.test'::text)
+         Filter: (deleted_at IS NULL)
+         Buffers: shared hit=3
+   ->  Index Scan using idx_credential_app_user_id on credential c  (cost=0.28..8.55 rows=1 width=97) (actual time=0.130..0.130 rows=1 loops=1)
+         Index Cond: (app_user_id = u.id)
+         Filter: (credential_type_enum_value_id = fn_enum_id('credential_type'::text, 'password'::text))
+         Buffers: shared hit=9
+ Planning:
+   Buffers: shared hit=564
+ Planning Time: 1.359 ms
+ Execution Time: 0.160 ms
+(14 rows)
+

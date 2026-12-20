@@ -1,0 +1,24 @@
+ set_config 
+------------
+ 37
+(1 row)
+
+                                                                                                                             QUERY PLAN                                                                                                                             
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Aggregate  (cost=14.65..14.66 rows=1 width=12) (actual time=0.067..0.068 rows=1 loops=1)
+   Buffers: shared hit=11
+   ->  Seq Scan on job_requirement  (cost=1.65..14.15 rows=100 width=4) (actual time=0.029..0.060 rows=16 loops=1)
+         Filter: (hashed SubPlan 1)
+         Rows Removed by Filter: 184
+         Buffers: shared hit=11
+         SubPlan 1
+           ->  Seq Scan on organisation_recruiter_map  (cost=0.00..1.65 rows=1 width=8) (actual time=0.007..0.012 rows=1 loops=1)
+                 Filter: ((deleted_at IS NULL) AND (CURRENT_DATE >= valid_from) AND ((valid_to IS NULL) OR (CURRENT_DATE <= valid_to)) AND (recruiter_app_user_id = COALESCE((NULLIF(current_setting('app.user_id'::text, true), ''::text))::bigint, '1'::bigint)))
+                 Rows Removed by Filter: 19
+                 Buffers: shared hit=1
+ Planning:
+   Buffers: shared hit=250
+ Planning Time: 0.541 ms
+ Execution Time: 0.109 ms
+(15 rows)
+

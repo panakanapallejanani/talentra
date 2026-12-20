@@ -1,0 +1,20 @@
+ set_config 
+------------
+ 1
+(1 row)
+
+                                      QUERY PLAN                                      
+--------------------------------------------------------------------------------------
+ Result  (cost=0.00..0.27 rows=1 width=8) (actual time=10.477..10.477 rows=1 loops=1)
+   Buffers: shared hit=5346 read=3 dirtied=7
+ Planning:
+   Buffers: shared hit=18
+ Planning Time: 0.077 ms
+ Execution Time: 10.908 ms
+(6 rows)
+
+ sp_download_profile 
+---------------------
+                   8
+(1 row)
+

@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+seed/seed_attempts.json
+docs/perf/seed_log.txt
+docs/perf/seed_validation_report.txt
+queries/plans/
+tests/results/
+.env

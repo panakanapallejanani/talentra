@@ -1,0 +1,52 @@
+ set_config 
+------------
+ 37
+(1 row)
+
+                                                                                                      QUERY PLAN                                                                                                       
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=151.89..151.94 rows=20 width=35) (actual time=7.092..7.096 rows=20 loops=1)
+   Buffers: shared hit=1304
+   ->  Sort  (cost=151.89..152.10 rows=85 width=35) (actual time=7.091..7.094 rows=20 loops=1)
+         Sort Key: v.last_active_at DESC NULLS LAST
+         Sort Method: top-N heapsort  Memory: 27kB
+         Buffers: shared hit=1304
+         ->  Subquery Scan on v  (cost=5.57..149.62 rows=85 width=35) (actual time=1.166..7.019 rows=121 loops=1)
+               Buffers: shared hit=1301
+               ->  Nested Loop  (cost=5.57..148.77 rows=85 width=1073) (actual time=1.139..6.968 rows=121 loops=1)
+                     Buffers: shared hit=1301
+                     ->  Nested Loop  (cost=5.41..144.87 rows=85 width=43) (actual time=1.132..6.880 rows=127 loops=1)
+                           Buffers: shared hit=1295
+                           ->  Bitmap Heap Scan on candidate_profile cp  (cost=5.25..140.98 rows=85 width=51) (actual time=1.118..6.763 rows=127 loops=1)
+                                 Recheck Cond: (current_city_id = 1)
+                                 Filter: ((deleted_at IS NULL) AND (anonymised_at IS NULL) AND (NOT fn_is_blocked(id, COALESCE((NULLIF(current_setting('app.user_id'::text, true), ''::text))::bigint, '1'::bigint))))
+                                 Heap Blocks: exact=55
+                                 Buffers: shared hit=1289
+                                 ->  Bitmap Index Scan on idx_candidate_profile_current_city_id  (cost=0.00..5.23 rows=127 width=0) (actual time=0.023..0.023 rows=127 loops=1)
+                                       Index Cond: (current_city_id = 1)
+                                       Buffers: shared hit=5
+                           ->  Memoize  (cost=0.16..0.46 rows=1 width=8) (actual time=0.000..0.000 rows=1 loops=127)
+                                 Cache Key: cp.salary_disclosure_enum_value_id
+                                 Cache Mode: logical
+                                 Hits: 124  Misses: 3  Evictions: 0  Overflows: 0  Memory Usage: 1kB
+                                 Buffers: shared hit=6
+                                 ->  Index Only Scan using enum_value_pkey on enum_value sd  (cost=0.15..0.45 rows=1 width=8) (actual time=0.004..0.004 rows=1 loops=3)
+                                       Index Cond: (id = cp.salary_disclosure_enum_value_id)
+                                       Heap Fetches: 3
+                                       Buffers: shared hit=6
+                     ->  Memoize  (cost=0.16..0.46 rows=1 width=8) (actual time=0.000..0.000 rows=1 loops=127)
+                           Cache Key: cp.visibility_enum_value_id
+                           Cache Mode: logical
+                           Hits: 124  Misses: 3  Evictions: 0  Overflows: 0  Memory Usage: 1kB
+                           Buffers: shared hit=6
+                           ->  Index Scan using enum_value_pkey on enum_value vis  (cost=0.15..0.45 rows=1 width=8) (actual time=0.002..0.002 rows=1 loops=3)
+                                 Index Cond: (id = cp.visibility_enum_value_id)
+                                 Filter: ((code)::text <> 'hidden'::text)
+                                 Rows Removed by Filter: 0
+                                 Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=343
+ Planning Time: 0.810 ms
+ Execution Time: 7.172 ms
+(43 rows)
+

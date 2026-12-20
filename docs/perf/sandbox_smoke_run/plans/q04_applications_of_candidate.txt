@@ -1,0 +1,270 @@
+                                                                                               QUERY PLAN                                                                                                
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=235.33..235.50 rows=65 width=33) (actual time=1.015..1.025 rows=3 loops=1)
+   Sort Key: a.applied_at DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=105 read=20
+   ->  Nested Loop  (cost=0.16..233.38 rows=65 width=33) (actual time=0.086..1.004 rows=3 loops=1)
+         Buffers: shared hit=102 read=20
+         ->  Append  (cost=0.00..228.07 rows=65 width=32) (actual time=0.073..0.982 rows=3 loops=1)
+               Buffers: shared hit=96 read=20
+               ->  Seq Scan on application_p00 a_1  (cost=0.00..5.94 rows=1 width=32) (actual time=0.037..0.037 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 155
+                     Buffers: shared hit=4
+               ->  Seq Scan on application_p01 a_2  (cost=0.00..6.56 rows=1 width=32) (actual time=0.027..0.027 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 205
+                     Buffers: shared hit=4
+               ->  Seq Scan on application_p02 a_3  (cost=0.00..3.41 rows=2 width=32) (actual time=0.008..0.020 rows=2 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 111
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p03 a_4  (cost=0.00..1.49 rows=1 width=32) (actual time=0.009..0.009 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 39
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p04 a_5  (cost=0.00..3.10 rows=1 width=32) (actual time=0.015..0.015 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 88
+                     Buffers: shared hit=2
+               ->  Index Scan using application_p05_candidate_profile_id_applied_at_job_require_idx on application_p05 a_6  (cost=0.27..8.29 rows=1 width=32) (actual time=0.067..0.067 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared hit=3 read=2
+               ->  Seq Scan on application_p06 a_7  (cost=0.00..5.88 rows=1 width=32) (actual time=0.030..0.030 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 150
+                     Buffers: shared hit=4
+               ->  Seq Scan on application_p07 a_8  (cost=0.00..1.64 rows=1 width=32) (actual time=0.008..0.008 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 51
+                     Buffers: shared hit=1
+               ->  Index Scan using application_p08_candidate_profile_id_applied_at_job_require_idx on application_p08 a_9  (cost=0.27..8.29 rows=1 width=32) (actual time=0.033..0.033 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared read=2
+               ->  Seq Scan on application_p09 a_10  (cost=0.00..6.78 rows=1 width=32) (actual time=0.027..0.028 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 222
+                     Buffers: shared hit=4
+               ->  Seq Scan on application_p10 a_11  (cost=0.00..3.28 rows=1 width=32) (actual time=0.017..0.017 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 102
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p11 a_12  (cost=0.00..0.00 rows=1 width=32) (actual time=0.002..0.002 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+               ->  Seq Scan on application_p12 a_13  (cost=0.00..1.83 rows=1 width=32) (actual time=0.010..0.010 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 66
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p13 a_14  (cost=0.00..1.76 rows=1 width=32) (actual time=0.011..0.011 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 61
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p14 a_15  (cost=0.00..1.81 rows=1 width=32) (actual time=0.010..0.010 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 65
+                     Buffers: shared hit=1
+               ->  Index Scan using application_p15_candidate_profile_id_applied_at_job_require_idx on application_p15 a_16  (cost=0.28..8.29 rows=1 width=32) (actual time=0.015..0.016 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared read=2
+               ->  Seq Scan on application_p16 a_17  (cost=0.00..1.46 rows=1 width=32) (actual time=0.007..0.007 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 37
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p17 a_18  (cost=0.00..0.00 rows=1 width=32) (actual time=0.001..0.001 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+               ->  Seq Scan on application_p18 a_19  (cost=0.00..1.04 rows=1 width=32) (actual time=0.006..0.006 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 3
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p19 a_20  (cost=0.00..1.61 rows=1 width=32) (actual time=0.010..0.010 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 49
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p20 a_21  (cost=0.00..3.00 rows=1 width=32) (actual time=0.015..0.015 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 80
+                     Buffers: shared hit=2
+               ->  Index Scan using application_p21_candidate_profile_id_applied_at_job_require_idx on application_p21 a_22  (cost=0.27..8.29 rows=1 width=32) (actual time=0.027..0.027 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared read=2
+               ->  Seq Scan on application_p22 a_23  (cost=0.00..5.36 rows=1 width=32) (actual time=0.023..0.024 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 189
+                     Buffers: shared hit=3
+               ->  Index Scan using application_p23_candidate_profile_id_applied_at_job_require_idx on application_p23 a_24  (cost=0.27..8.29 rows=1 width=32) (actual time=0.015..0.015 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared read=2
+               ->  Seq Scan on application_p24 a_25  (cost=0.00..4.78 rows=1 width=32) (actual time=0.020..0.021 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 142
+                     Buffers: shared hit=3
+               ->  Seq Scan on application_p25 a_26  (cost=0.00..5.89 rows=1 width=32) (actual time=0.008..0.024 rows=1 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 150
+                     Buffers: shared hit=4
+               ->  Seq Scan on application_p26 a_27  (cost=0.00..2.91 rows=1 width=32) (actual time=0.014..0.014 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 73
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p27 a_28  (cost=0.00..0.00 rows=1 width=32) (actual time=0.001..0.001 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+               ->  Seq Scan on application_p28 a_29  (cost=0.00..1.34 rows=1 width=32) (actual time=0.006..0.006 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 27
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p29 a_30  (cost=0.00..3.00 rows=1 width=32) (actual time=0.015..0.015 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 80
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p30 a_31  (cost=0.00..2.95 rows=1 width=32) (actual time=0.013..0.013 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 76
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p31 a_32  (cost=0.00..1.05 rows=1 width=32) (actual time=0.003..0.003 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 4
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p32 a_33  (cost=0.00..3.09 rows=1 width=32) (actual time=0.021..0.021 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 87
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p33 a_34  (cost=0.00..1.56 rows=1 width=32) (actual time=0.009..0.009 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 45
+                     Buffers: shared hit=1
+               ->  Index Scan using application_p34_candidate_profile_id_applied_at_job_require_idx on application_p34 a_35  (cost=0.27..8.29 rows=1 width=32) (actual time=0.043..0.043 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared read=2
+               ->  Seq Scan on application_p35 a_36  (cost=0.00..3.05 rows=1 width=32) (actual time=0.012..0.013 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 84
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p36 a_37  (cost=0.00..1.54 rows=1 width=32) (actual time=0.007..0.007 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 43
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p37 a_38  (cost=0.00..0.00 rows=1 width=32) (actual time=0.001..0.002 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+               ->  Seq Scan on application_p38 a_39  (cost=0.00..3.25 rows=1 width=32) (actual time=0.012..0.012 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 100
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p39 a_40  (cost=0.00..5.12 rows=1 width=32) (actual time=0.020..0.020 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 170
+                     Buffers: shared hit=3
+               ->  Seq Scan on application_p40 a_41  (cost=0.00..1.02 rows=1 width=32) (actual time=0.003..0.003 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 2
+                     Buffers: shared hit=1
+               ->  Index Scan using application_p41_candidate_profile_id_applied_at_job_require_idx on application_p41 a_42  (cost=0.27..8.29 rows=1 width=32) (actual time=0.014..0.014 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared read=2
+               ->  Index Scan using application_p42_candidate_profile_id_applied_at_job_require_idx on application_p42 a_43  (cost=0.27..8.29 rows=1 width=32) (actual time=0.031..0.031 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared read=2
+               ->  Seq Scan on application_p43 a_44  (cost=0.00..1.10 rows=1 width=32) (actual time=0.004..0.004 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 8
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p44 a_45  (cost=0.00..2.94 rows=1 width=32) (actual time=0.012..0.012 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 75
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p45 a_46  (cost=0.00..1.46 rows=1 width=32) (actual time=0.005..0.006 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 37
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p46 a_47  (cost=0.00..6.36 rows=1 width=32) (actual time=0.023..0.023 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 189
+                     Buffers: shared hit=4
+               ->  Seq Scan on application_p47 a_48  (cost=0.00..1.06 rows=1 width=32) (actual time=0.004..0.004 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 5
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p48 a_49  (cost=0.00..1.21 rows=1 width=32) (actual time=0.007..0.007 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 17
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p49 a_50  (cost=0.00..4.79 rows=1 width=32) (actual time=0.020..0.020 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 143
+                     Buffers: shared hit=3
+               ->  Seq Scan on application_p50 a_51  (cost=0.00..1.66 rows=1 width=32) (actual time=0.009..0.009 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 53
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p51 a_52  (cost=0.00..1.61 rows=1 width=32) (actual time=0.008..0.008 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 49
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p52 a_53  (cost=0.00..6.74 rows=1 width=32) (actual time=0.029..0.029 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 219
+                     Buffers: shared hit=4
+               ->  Seq Scan on application_p53 a_54  (cost=0.00..1.50 rows=1 width=32) (actual time=0.008..0.008 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 40
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p54 a_55  (cost=0.00..1.80 rows=1 width=32) (actual time=0.007..0.007 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 64
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p55 a_56  (cost=0.00..3.66 rows=1 width=32) (actual time=0.014..0.015 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 133
+                     Buffers: shared hit=2
+               ->  Index Scan using application_p56_candidate_profile_id_applied_at_job_require_idx on application_p56 a_57  (cost=0.27..8.29 rows=1 width=32) (actual time=0.016..0.016 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared read=2
+               ->  Index Scan using application_p57_candidate_profile_id_applied_at_job_require_idx on application_p57 a_58  (cost=0.27..8.29 rows=1 width=32) (actual time=0.024..0.024 rows=0 loops=1)
+                     Index Cond: (candidate_profile_id = 100)
+                     Filter: (deleted_at IS NULL)
+                     Buffers: shared read=2
+               ->  Seq Scan on application_p58 a_59  (cost=0.00..4.81 rows=1 width=32) (actual time=0.018..0.018 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 145
+                     Buffers: shared hit=3
+               ->  Seq Scan on application_p59 a_60  (cost=0.00..1.75 rows=1 width=32) (actual time=0.008..0.008 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 60
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p60 a_61  (cost=0.00..3.26 rows=1 width=32) (actual time=0.016..0.016 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 101
+                     Buffers: shared hit=2
+               ->  Seq Scan on application_p61 a_62  (cost=0.00..1.44 rows=1 width=32) (actual time=0.005..0.006 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 35
+                     Buffers: shared hit=1
+               ->  Seq Scan on application_p62 a_63  (cost=0.00..0.00 rows=1 width=32) (actual time=0.001..0.002 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+               ->  Seq Scan on application_p63 a_64  (cost=0.00..1.19 rows=1 width=32) (actual time=0.005..0.005 rows=0 loops=1)
+                     Filter: ((deleted_at IS NULL) AND (candidate_profile_id = 100))
+                     Rows Removed by Filter: 15
+                     Buffers: shared hit=1
+         ->  Memoize  (cost=0.16..0.54 rows=1 width=17) (actual time=0.006..0.006 rows=1 loops=3)
+               Cache Key: a.current_status_enum_value_id
+               Cache Mode: logical
+               Hits: 0  Misses: 3  Evictions: 0  Overflows: 0  Memory Usage: 1kB
+               Buffers: shared hit=6
+               ->  Index Scan using enum_value_pkey on enum_value e  (cost=0.15..0.53 rows=1 width=17) (actual time=0.003..0.003 rows=1 loops=3)
+                     Index Cond: (id = a.current_status_enum_value_id)
+                     Buffers: shared hit=6
+ Planning:
+   Buffers: shared hit=11158
+ Planning Time: 15.221 ms
+ Execution Time: 1.485 ms
+(266 rows)
+

@@ -1,0 +1,296 @@
+                                                                                       QUERY PLAN                                                                                        
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=635.22..635.79 rows=228 width=17) (actual time=2.976..2.991 rows=6 loops=1)
+   Sort Key: (count(*)) DESC
+   Sort Method: quicksort  Memory: 25kB
+   Buffers: shared hit=185 read=1
+   InitPlan 1 (returns $0)
+     ->  Limit  (cost=327.47..327.48 rows=1 width=16) (actual time=2.558..2.568 rows=1 loops=1)
+           Buffers: shared hit=172
+           ->  Sort  (cost=327.47..327.89 rows=167 width=16) (actual time=2.557..2.566 rows=1 loops=1)
+                 Sort Key: (count(*)) DESC
+                 Sort Method: top-N heapsort  Memory: 25kB
+                 Buffers: shared hit=172
+                 ->  HashAggregate  (cost=324.97..326.64 rows=167 width=16) (actual time=2.502..2.527 rows=167 loops=1)
+                       Group Key: application.job_requirement_id
+                       Batches: 1  Memory Usage: 48kB
+                       Buffers: shared hit=172
+                       ->  Append  (cost=0.00..286.71 rows=7651 width=8) (actual time=0.015..1.684 rows=7646 loops=1)
+                             Buffers: shared hit=172
+                             ->  Seq Scan on application_p00 application_1  (cost=0.00..5.55 rows=155 width=8) (actual time=0.014..0.035 rows=155 loops=1)
+                                   Buffers: shared hit=4
+                             ->  Seq Scan on application_p01 application_2  (cost=0.00..6.05 rows=205 width=8) (actual time=0.005..0.026 rows=205 loops=1)
+                                   Buffers: shared hit=4
+                             ->  Seq Scan on application_p02 application_3  (cost=0.00..3.13 rows=113 width=8) (actual time=0.005..0.017 rows=113 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p03 application_4  (cost=0.00..1.39 rows=39 width=8) (actual time=0.005..0.008 rows=39 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p04 application_5  (cost=0.00..2.88 rows=88 width=8) (actual time=0.008..0.017 rows=88 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p05 application_6  (cost=0.00..16.13 rows=413 width=8) (actual time=0.004..0.052 rows=413 loops=1)
+                                   Buffers: shared hit=12
+                             ->  Seq Scan on application_p06 application_7  (cost=0.00..5.50 rows=150 width=8) (actual time=0.006..0.020 rows=150 loops=1)
+                                   Buffers: shared hit=4
+                             ->  Seq Scan on application_p07 application_8  (cost=0.00..1.51 rows=51 width=8) (actual time=0.003..0.007 rows=51 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p08 application_9  (cost=0.00..14.00 rows=400 width=8) (actual time=0.007..0.052 rows=400 loops=1)
+                                   Buffers: shared hit=10
+                             ->  Seq Scan on application_p09 application_10  (cost=0.00..6.22 rows=222 width=8) (actual time=0.005..0.027 rows=222 loops=1)
+                                   Buffers: shared hit=4
+                             ->  Seq Scan on application_p10 application_11  (cost=0.00..3.02 rows=102 width=8) (actual time=0.005..0.013 rows=102 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p11 application_12  (cost=0.00..0.00 rows=1 width=8) (actual time=0.001..0.001 rows=0 loops=1)
+                             ->  Seq Scan on application_p12 application_13  (cost=0.00..1.66 rows=66 width=8) (actual time=0.007..0.011 rows=66 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p13 application_14  (cost=0.00..1.61 rows=61 width=8) (actual time=0.003..0.007 rows=61 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p14 application_15  (cost=0.00..1.65 rows=65 width=8) (actual time=0.005..0.009 rows=65 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p15 application_16  (cost=0.00..13.26 rows=526 width=8) (actual time=0.010..0.069 rows=526 loops=1)
+                                   Buffers: shared hit=8
+                             ->  Seq Scan on application_p16 application_17  (cost=0.00..1.37 rows=37 width=8) (actual time=0.004..0.007 rows=37 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p17 application_18  (cost=0.00..0.00 rows=1 width=8) (actual time=0.001..0.001 rows=0 loops=1)
+                             ->  Seq Scan on application_p18 application_19  (cost=0.00..1.03 rows=3 width=8) (actual time=0.003..0.004 rows=3 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p19 application_20  (cost=0.00..1.49 rows=49 width=8) (actual time=0.005..0.009 rows=49 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p20 application_21  (cost=0.00..2.80 rows=80 width=8) (actual time=0.004..0.011 rows=80 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p21 application_22  (cost=0.00..9.38 rows=338 width=8) (actual time=0.012..0.048 rows=338 loops=1)
+                                   Buffers: shared hit=6
+                             ->  Seq Scan on application_p22 application_23  (cost=0.00..4.89 rows=189 width=8) (actual time=0.005..0.022 rows=189 loops=1)
+                                   Buffers: shared hit=3
+                             ->  Seq Scan on application_p23 application_24  (cost=0.00..7.85 rows=285 width=8) (actual time=0.005..0.034 rows=285 loops=1)
+                                   Buffers: shared hit=5
+                             ->  Seq Scan on application_p24 application_25  (cost=0.00..4.42 rows=142 width=8) (actual time=0.005..0.017 rows=142 loops=1)
+                                   Buffers: shared hit=3
+                             ->  Seq Scan on application_p25 application_26  (cost=0.00..5.51 rows=151 width=8) (actual time=0.004..0.019 rows=151 loops=1)
+                                   Buffers: shared hit=4
+                             ->  Seq Scan on application_p26 application_27  (cost=0.00..2.73 rows=73 width=8) (actual time=0.005..0.011 rows=73 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p27 application_28  (cost=0.00..0.00 rows=1 width=8) (actual time=0.002..0.002 rows=0 loops=1)
+                             ->  Seq Scan on application_p28 application_29  (cost=0.00..1.27 rows=27 width=8) (actual time=0.002..0.004 rows=27 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p29 application_30  (cost=0.00..2.80 rows=80 width=8) (actual time=0.005..0.013 rows=80 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p30 application_31  (cost=0.00..2.76 rows=76 width=8) (actual time=0.004..0.010 rows=76 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p31 application_32  (cost=0.00..1.04 rows=4 width=8) (actual time=0.003..0.003 rows=4 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p32 application_33  (cost=0.00..2.87 rows=87 width=8) (actual time=0.005..0.013 rows=87 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p33 application_34  (cost=0.00..1.45 rows=45 width=8) (actual time=0.004..0.008 rows=45 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p34 application_35  (cost=0.00..10.82 rows=282 width=8) (actual time=0.005..0.035 rows=282 loops=1)
+                                   Buffers: shared hit=8
+                             ->  Seq Scan on application_p35 application_36  (cost=0.00..2.84 rows=84 width=8) (actual time=0.006..0.014 rows=84 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p36 application_37  (cost=0.00..1.43 rows=43 width=8) (actual time=0.004..0.007 rows=43 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p37 application_38  (cost=0.00..0.00 rows=1 width=8) (actual time=0.001..0.001 rows=0 loops=1)
+                             ->  Seq Scan on application_p38 application_39  (cost=0.00..3.00 rows=100 width=8) (actual time=0.004..0.012 rows=100 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p39 application_40  (cost=0.00..4.70 rows=170 width=8) (actual time=0.006..0.022 rows=170 loops=1)
+                                   Buffers: shared hit=3
+                             ->  Seq Scan on application_p40 application_41  (cost=0.00..1.02 rows=2 width=8) (actual time=0.002..0.002 rows=2 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p41 application_42  (cost=0.00..10.91 rows=291 width=8) (actual time=0.004..0.035 rows=291 loops=1)
+                                   Buffers: shared hit=8
+                             ->  Seq Scan on application_p42 application_43  (cost=0.00..8.32 rows=332 width=8) (actual time=0.003..0.034 rows=332 loops=1)
+                                   Buffers: shared hit=5
+                             ->  Seq Scan on application_p43 application_44  (cost=0.00..1.08 rows=8 width=8) (actual time=0.004..0.004 rows=8 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p44 application_45  (cost=0.00..2.75 rows=75 width=8) (actual time=0.003..0.010 rows=75 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p45 application_46  (cost=0.00..1.37 rows=37 width=8) (actual time=0.003..0.005 rows=37 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p46 application_47  (cost=0.00..5.89 rows=189 width=8) (actual time=0.003..0.020 rows=189 loops=1)
+                                   Buffers: shared hit=4
+                             ->  Seq Scan on application_p47 application_48  (cost=0.00..1.05 rows=5 width=8) (actual time=0.005..0.006 rows=5 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p48 application_49  (cost=0.00..1.17 rows=17 width=8) (actual time=0.008..0.010 rows=17 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p49 application_50  (cost=0.00..4.43 rows=143 width=8) (actual time=0.006..0.021 rows=143 loops=1)
+                                   Buffers: shared hit=3
+                             ->  Seq Scan on application_p50 application_51  (cost=0.00..1.53 rows=53 width=8) (actual time=0.005..0.009 rows=53 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p51 application_52  (cost=0.00..1.49 rows=49 width=8) (actual time=0.004..0.008 rows=49 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p52 application_53  (cost=0.00..6.19 rows=219 width=8) (actual time=0.003..0.025 rows=219 loops=1)
+                                   Buffers: shared hit=4
+                             ->  Seq Scan on application_p53 application_54  (cost=0.00..1.40 rows=40 width=8) (actual time=0.004..0.007 rows=40 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p54 application_55  (cost=0.00..1.64 rows=64 width=8) (actual time=0.003..0.007 rows=64 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p55 application_56  (cost=0.00..3.33 rows=133 width=8) (actual time=0.005..0.015 rows=133 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p56 application_57  (cost=0.00..10.84 rows=284 width=8) (actual time=0.010..0.038 rows=284 loops=1)
+                                   Buffers: shared hit=8
+                             ->  Seq Scan on application_p57 application_58  (cost=0.00..12.48 rows=348 width=8) (actual time=0.003..0.037 rows=348 loops=1)
+                                   Buffers: shared hit=9
+                             ->  Seq Scan on application_p58 application_59  (cost=0.00..4.45 rows=145 width=8) (actual time=0.003..0.017 rows=145 loops=1)
+                                   Buffers: shared hit=3
+                             ->  Seq Scan on application_p59 application_60  (cost=0.00..1.60 rows=60 width=8) (actual time=0.005..0.009 rows=60 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p60 application_61  (cost=0.00..3.01 rows=101 width=8) (actual time=0.003..0.011 rows=101 loops=1)
+                                   Buffers: shared hit=2
+                             ->  Seq Scan on application_p61 application_62  (cost=0.00..1.35 rows=35 width=8) (actual time=0.002..0.005 rows=35 loops=1)
+                                   Buffers: shared hit=1
+                             ->  Seq Scan on application_p62 application_63  (cost=0.00..0.00 rows=1 width=8) (actual time=0.002..0.002 rows=0 loops=1)
+                             ->  Seq Scan on application_p63 application_64  (cost=0.00..1.15 rows=15 width=8) (actual time=0.004..0.005 rows=15 loops=1)
+                                   Buffers: shared hit=1
+   ->  HashAggregate  (cost=296.54..298.82 rows=228 width=17) (actual time=2.915..2.921 rows=6 loops=1)
+         Group Key: e.code
+         Batches: 1  Memory Usage: 40kB
+         Buffers: shared hit=182 read=1
+         ->  Hash Join  (cost=10.55..282.74 rows=2760 width=9) (actual time=2.696..2.860 rows=386 loops=1)
+               Hash Cond: (a.current_status_enum_value_id = e.id)
+               Buffers: shared hit=182 read=1
+               ->  Append  (cost=0.00..264.85 rows=2760 width=8) (actual time=2.595..2.701 rows=386 loops=1)
+                     Buffers: shared hit=178 read=1
+                     ->  Seq Scan on application_p00 a_1  (cost=0.00..5.94 rows=39 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p01 a_2  (cost=0.00..6.56 rows=68 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p02 a_3  (cost=0.00..3.41 rows=19 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p03 a_4  (cost=0.00..1.49 rows=13 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p04 a_5  (cost=0.00..3.10 rows=29 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Index Scan using application_p05_job_requirement_id_idx on application_p05 a_6  (cost=0.15..13.56 rows=138 width=8) (actual time=0.030..0.097 rows=386 loops=1)
+                           Index Cond: (job_requirement_id = $0)
+                           Filter: (deleted_at IS NULL)
+                           Buffers: shared hit=6 read=1
+                     ->  Seq Scan on application_p06 a_7  (cost=0.00..5.88 rows=75 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p07 a_8  (cost=0.00..1.64 rows=26 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Index Scan using application_p08_job_requirement_id_idx on application_p08 a_9  (cost=0.15..10.32 rows=67 width=8) (never executed)
+                           Index Cond: (job_requirement_id = $0)
+                           Filter: (deleted_at IS NULL)
+                     ->  Seq Scan on application_p09 a_10  (cost=0.00..6.78 rows=111 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p10 a_11  (cost=0.00..3.28 rows=51 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p11 a_12  (cost=0.00..0.00 rows=1 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p12 a_13  (cost=0.00..1.83 rows=16 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p13 a_14  (cost=0.00..1.76 rows=30 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p14 a_15  (cost=0.00..1.81 rows=22 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Index Scan using application_p15_job_requirement_id_idx on application_p15 a_16  (cost=0.15..10.46 rows=75 width=8) (never executed)
+                           Index Cond: (job_requirement_id = $0)
+                           Filter: (deleted_at IS NULL)
+                     ->  Seq Scan on application_p16 a_17  (cost=0.00..1.46 rows=12 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p17 a_18  (cost=0.00..0.00 rows=1 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p18 a_19  (cost=0.00..1.04 rows=3 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p19 a_20  (cost=0.00..1.61 rows=16 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p20 a_21  (cost=0.00..3.00 rows=40 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p21 a_22  (cost=0.00..10.23 rows=113 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p22 a_23  (cost=0.00..5.36 rows=63 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p23 a_24  (cost=0.00..8.56 rows=71 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p24 a_25  (cost=0.00..4.78 rows=142 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p25 a_26  (cost=0.00..5.89 rows=38 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p26 a_27  (cost=0.00..2.91 rows=73 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p27 a_28  (cost=0.00..0.00 rows=1 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p28 a_29  (cost=0.00..1.34 rows=9 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p29 a_30  (cost=0.00..3.00 rows=16 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p30 a_31  (cost=0.00..2.95 rows=25 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p31 a_32  (cost=0.00..1.05 rows=4 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p32 a_33  (cost=0.00..3.09 rows=87 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p33 a_34  (cost=0.00..1.56 rows=22 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p34 a_35  (cost=0.00..11.53 rows=141 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p35 a_36  (cost=0.00..3.05 rows=42 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p36 a_37  (cost=0.00..1.54 rows=11 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p37 a_38  (cost=0.00..0.00 rows=1 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p38 a_39  (cost=0.00..3.25 rows=33 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p39 a_40  (cost=0.00..5.12 rows=57 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p40 a_41  (cost=0.00..1.02 rows=2 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p41 a_42  (cost=0.00..11.64 rows=97 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p42 a_43  (cost=0.00..9.15 rows=111 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p43 a_44  (cost=0.00..1.10 rows=8 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p44 a_45  (cost=0.00..2.94 rows=38 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p45 a_46  (cost=0.00..1.46 rows=18 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p46 a_47  (cost=0.00..6.36 rows=47 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p47 a_48  (cost=0.00..1.06 rows=5 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p48 a_49  (cost=0.00..1.21 rows=8 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p49 a_50  (cost=0.00..4.79 rows=24 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p50 a_51  (cost=0.00..1.66 rows=13 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p51 a_52  (cost=0.00..1.61 rows=24 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p52 a_53  (cost=0.00..6.74 rows=110 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p53 a_54  (cost=0.00..1.50 rows=13 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p54 a_55  (cost=0.00..1.80 rows=16 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p55 a_56  (cost=0.00..3.66 rows=133 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Index Scan using application_p56_job_requirement_id_idx on application_p56 a_57  (cost=0.15..10.39 rows=71 width=8) (never executed)
+                           Index Cond: (job_requirement_id = $0)
+                           Filter: (deleted_at IS NULL)
+                     ->  Index Scan using application_p57_job_requirement_id_idx on application_p57 a_58  (cost=0.15..10.37 rows=70 width=8) (never executed)
+                           Index Cond: (job_requirement_id = $0)
+                           Filter: (deleted_at IS NULL)
+                     ->  Seq Scan on application_p58 a_59  (cost=0.00..4.81 rows=36 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p59 a_60  (cost=0.00..1.75 rows=30 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p60 a_61  (cost=0.00..3.26 rows=34 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p61 a_62  (cost=0.00..1.44 rows=35 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p62 a_63  (cost=0.00..0.00 rows=1 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+                     ->  Seq Scan on application_p63 a_64  (cost=0.00..1.19 rows=15 width=8) (never executed)
+                           Filter: ((deleted_at IS NULL) AND (job_requirement_id = $0))
+               ->  Hash  (cost=6.91..6.91 rows=291 width=17) (actual time=0.083..0.083 rows=291 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 24kB
+                     Buffers: shared hit=4
+                     ->  Seq Scan on enum_value e  (cost=0.00..6.91 rows=291 width=17) (actual time=0.005..0.038 rows=291 loops=1)
+                           Buffers: shared hit=4
+ Planning:
+   Buffers: shared hit=10605
+ Planning Time: 16.802 ms
+ Execution Time: 3.794 ms
+(292 rows)
+

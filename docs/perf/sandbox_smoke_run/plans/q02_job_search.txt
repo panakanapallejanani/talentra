@@ -1,0 +1,25 @@
+                                                                                                                         QUERY PLAN                                                                                                                         
+------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Limit  (cost=61.17..61.17 rows=1 width=37) (actual time=0.408..0.408 rows=0 loops=1)
+   Buffers: shared hit=70
+   ->  Sort  (cost=61.17..61.17 rows=1 width=37) (actual time=0.407..0.407 rows=0 loops=1)
+         Sort Key: j.published_on DESC
+         Sort Method: quicksort  Memory: 25kB
+         Buffers: shared hit=70
+         ->  Nested Loop  (cost=0.14..61.16 rows=1 width=37) (actual time=0.395..0.396 rows=0 loops=1)
+               Buffers: shared hit=67
+               ->  Seq Scan on job_requirement_location l  (cost=0.00..5.50 rows=16 width=8) (actual time=0.004..0.017 rows=16 loops=1)
+                     Filter: (city_id = 1)
+                     Rows Removed by Filter: 184
+                     Buffers: shared hit=3
+               ->  Index Scan using uq_job_requirement_consultant on job_requirement j  (cost=0.14..3.42 rows=1 width=37) (actual time=0.023..0.023 rows=0 loops=16)
+                     Index Cond: (id = l.job_requirement_id)
+                     Filter: ((deleted_at IS NULL) AND ((title)::text ~~* '%engineer%'::text) AND (status_enum_value_id = fn_enum_id('job_status'::text, 'open'::text)) AND (category_enum_value_id = fn_enum_id('job_category'::text, 'permanent'::text)))
+                     Rows Removed by Filter: 1
+                     Buffers: shared hit=64
+ Planning:
+   Buffers: shared hit=864
+ Planning Time: 2.334 ms
+ Execution Time: 0.423 ms
+(21 rows)
+
