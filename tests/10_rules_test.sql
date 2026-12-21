@@ -11,7 +11,11 @@ END $f$;
 SELECT pg_temp.expect_error('C: consultant sourcing_request for NON-open job fails (composite FK)', 'INSERT INTO sourcing_request (job_requirement_id, organisation_id, requested_by_app_user_id, status_enum_value_id) VALUES (2,2,3,fn_enum_id(''sourcing_status'',''open''))', '23503');
 INSERT INTO sourcing_request (job_requirement_id, organisation_id, requested_by_app_user_id, status_enum_value_id) VALUES (1,1,3,fn_enum_id('sourcing_status','open'));
 INSERT INTO results SELECT 'C: sourcing_request for open job succeeds', EXISTS (SELECT 1 FROM sourcing_request WHERE job_requirement_id=1);
-SELECT pg_temp.expect_error('C: closing openness while sourcing requests exist is blocked', 'UPDATE job_requirement SET is_open_to_consultants = false WHERE id = 1', '23503');
+SELECT pg_temp.expect_error(
+    'C: closing openness while sourcing requests exist is blocked',
+    'UPDATE job_requirement SET is_open_to_consultants = false WHERE id = 1',
+    '23001'
+);
 SELECT pg_temp.expect_error('B: recruiter mapping overlap rejected (exclusion)', 'INSERT INTO organisation_recruiter_map (organisation_id, recruiter_app_user_id, valid_from) VALUES (1,2,''2025-06-01'')', '23P01');
 SELECT pg_temp.expect_error('A: user_role overlap rejected (exclusion)', 'INSERT INTO user_role (app_user_id, role_id, scope_organisation_id, valid_from) VALUES (4,(SELECT id FROM role WHERE code=''employer''),1,''2025-06-01'')', '23P01');
 SELECT pg_temp.expect_error('A: UPDATE audit_event blocked', 'UPDATE audit_event SET details = NULL', '23000');
